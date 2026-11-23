@@ -1,13 +1,11 @@
-import rekkt.engine.session.GameSession;
-
+/**
+ * Convenience launcher for running inside Eclipse: plays locally in the console.
+ * For the multiplayer server, run rekkt.Main with the argument "server".
+ */
 public class RekktTester {
 
-	public static void main(String[] args) {
-		// TODO Auto-generated method stub
+	public static void main(String[] args) throws Exception {
 
-		GameSession sessionO = new GameSession();
-		sessionO.startGame();
-		
+		rekkt.Main.main(new String[] { "local" });
 	}
-
 }

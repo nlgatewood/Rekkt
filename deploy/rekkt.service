@@ -1,0 +1,55 @@
+[Unit]
+Description=Rekkt MUD server (telnet :4040, web client :4080)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+# Dedicated unprivileged account (no shell, no home, no sudo). Create with:
+#   sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin --user-group rekkt
+#   setfacl -m u:rekkt:r,g::---,m::r /var/www/Rekkt/rekkt.properties
+User=rekkt
+Group=rekkt
+WorkingDirectory=/var/www/Rekkt
+
+# -Djava.net.preferIPv4Stack=true : listen on IPv4 only (the Pi has public IPv6 addresses)
+# -XX:-UsePerfData                : don't write JVM stats files to /tmp
+ExecStart=/usr/bin/java -Xmx256m -Djava.net.preferIPv4Stack=true -XX:-UsePerfData -cp /var/www/Rekkt/build/rekkt.jar:/usr/share/java/postgresql.jar rekkt.Main server --config /var/www/Rekkt/rekkt.properties
+
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+
+# ---- Sandboxing ----
+# Can never gain privileges (blocks sudo/setuid even if the process were compromised)
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+# Whole filesystem read-only; no access to /home, /root; private /tmp and /dev
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+UMask=0077
+# Kernel / system protections
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+RemoveIPC=yes
+# Only normal network sockets
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+# (MemoryDenyWriteExecute is intentionally off: the Java JIT needs it)
+
+[Install]
+WantedBy=multi-user.target

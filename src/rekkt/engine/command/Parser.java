@@ -1,16 +1,17 @@
 package rekkt.engine.command;
 
 import java.util.ArrayList;
-import java.util.Scanner;
+import java.util.Locale;
+
 /**
  * 
  * @author nlgatewood
+ * @Description Turns a line of player input into a Command
  *
  */
 
 public class Parser {
 	
-	private Scanner reader;
 	private CommandValidator commandValidator;
 
 	/*---------------------------------------------------------------------
@@ -18,56 +19,52 @@ public class Parser {
 	 *---------------------------------------------------------------------*/
 	public Parser() {
 		
-		reader = new Scanner(System.in);
 		commandValidator = new CommandValidator();
 	}
 	
 	/*---------------------------------------------------------------------
-	 * createCommand() - Prompt user for command, create command object
+	 * createCommand(inputLine) - Build a command object from a line of input.
+	 * 		Returns null for a blank line.
 	 *---------------------------------------------------------------------*/
-	public Command createCommand() {
+	public Command createCommand(String inputLine) {
 		
-		Command command = null;
-		String inputLine;
-		String commandWord = null;
+		if(inputLine == null) {
+			return null;
+		}
+		
+		String input = inputLine.strip();
+		
+		if(input.isEmpty()) {
+			return null;
+		}
+		
+		//Shortcuts:  'hello  ->  say hello      :waves  ->  emote waves
+		if(input.charAt(0) == '\'' || input.charAt(0) == '"') {
+			input = "say " + input.substring(1);
+		}
+		else if(input.charAt(0) == ':') {
+			input = "emote " + input.substring(1);
+		}
+		
+		String[] parts = input.split("\\s+", 2);
+		String commandWord = commandValidator.getCommandAlias(parts[0].toLowerCase(Locale.ROOT));
+		String rawArgs = parts.length > 1 ? parts[1].strip() : "";
 		ArrayList<String> secondWords = new ArrayList<String>();
 		
-		System.out.print("> ");
+		for(String w : rawArgs.toLowerCase(Locale.ROOT).split("\\s+")) {
+			if(!w.isEmpty()) {
+				secondWords.add(w);
+			}
+		}
 		
-        inputLine = reader.nextLine().toLowerCase();
-
-        // Find up to two words on the line.
-        Scanner tokenizer = new Scanner(inputLine);
-        
-        if(tokenizer.hasNext()) {
-
-            commandWord = tokenizer.next();
-            
-            while(tokenizer.hasNext()) {
-            	
-            	secondWords.add(tokenizer.next());
-            }
-        }
-        
-        //Cycle through alias
-        for(int i=0; i<secondWords.size(); i++) {
-
-        	secondWords.set(i, commandValidator.getCommandAlias(secondWords.get(i)));
-        }
-        
-    	command = new Command(commandWord, secondWords);
-    	
-        //Validate  Command
-        if(commandValidator.validateCommand(commandWord)) {
-      	
-        	command.setIsValid(true);
-        }
-        else {
-        	command.setIsValid(false);
-        }
-               
-        tokenizer.close();
+		Command command = new Command(commandWord, secondWords, rawArgs);
+		command.setIsValid(commandValidator.validateCommand(commandWord));
 		
 		return command;
+	}
+	
+	public CommandValidator getValidator() {
+		
+		return commandValidator;
 	}
 }

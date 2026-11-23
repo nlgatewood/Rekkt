@@ -6,13 +6,24 @@ package rekkt.engine.items;
  *
  */
 
-public class MiscItem extends Item{
+public class MiscItem extends Item {
 
 	/*---------------------------------------------------------------------
 	 * CONSTRUCTOR
 	 *---------------------------------------------------------------------*/
-	public MiscItem(String name, String description) {
+	public MiscItem(String id, String name, String keywords, String description, int value, boolean fixed) {
 		
-		super(name, description);
+		super(id, name, keywords, description, value, fixed);
+	}
+	
+	private MiscItem(MiscItem other) {
+		
+		super(other);
+	}
+	
+	@Override
+	public Item copy() {
+		
+		return new MiscItem(this);
 	}
 }

@@ -8,12 +8,91 @@
 		<value>south</value>
 		<alias>s</alias>
 	</command>
-		<command>
+	<command>
 		<value>east</value>
 		<alias>e</alias>
 	</command>
-		<command>
+	<command>
 		<value>west</value>
 		<alias>w</alias>
+	</command>
+	<command>
+		<value>up</value>
+		<alias>u</alias>
+	</command>
+	<command>
+		<value>down</value>
+		<alias>d</alias>
+	</command>
+	<command>
+		<value>look</value>
+		<alias>l</alias>
+		<alias>inspect</alias>
+		<alias>examine</alias>
+		<alias>x</alias>
+		<alias>read</alias>
+	</command>
+	<command>
+		<value>inventory</value>
+		<alias>i</alias>
+		<alias>inv</alias>
+	</command>
+	<command>
+		<value>take</value>
+		<alias>get</alias>
+		<alias>grab</alias>
+		<alias>pickup</alias>
+	</command>
+	<command>
+		<value>kill</value>
+		<alias>k</alias>
+		<alias>attack</alias>
+		<alias>hit</alias>
+		<alias>fight</alias>
+	</command>
+	<command>
+		<value>wield</value>
+		<alias>equip</alias>
+	</command>
+	<command>
+		<value>unwield</value>
+		<alias>unequip</alias>
+		<alias>remove</alias>
+	</command>
+	<command>
+		<value>tell</value>
+		<alias>whisper</alias>
+		<alias>msg</alias>
+	</command>
+	<command>
+		<value>emote</value>
+		<alias>me</alias>
+	</command>
+	<command>
+		<value>score</value>
+		<alias>stats</alias>
+		<alias>sc</alias>
+	</command>
+	<command>
+		<value>help</value>
+		<alias>?</alias>
+		<alias>commands</alias>
+	</command>
+	<command>
+		<value>color</value>
+		<alias>colour</alias>
+	</command>
+	<command>
+		<value>quit</value>
+		<alias>exit</alias>
+		<alias>logout</alias>
+	</command>
+	<command>
+		<value>drink</value>
+		<alias>quaff</alias>
+	</command>
+	<command>
+		<value>say</value>
+		<alias>chat</alias>
 	</command>
 </commandAliases>

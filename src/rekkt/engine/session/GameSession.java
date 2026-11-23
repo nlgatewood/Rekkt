@@ -1,337 +1,340 @@
 package rekkt.engine.session;
 
-import rekkt.engine.command.Command;
-import rekkt.engine.command.Parser;
-import rekkt.engine.items.ContainerItem;
-import rekkt.engine.items.Item;
-import rekkt.engine.items.MiscItem;
-import rekkt.engine.maps.Room;
-import rekkt.engine.maps.WorldMap;
-import rekkt.engine.characters.*;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.Locale;
+import java.util.Set;
+import java.util.concurrent.Semaphore;
+import java.util.regex.Pattern;
 
-import java.io.File;
-import java.util.ArrayList;
-import java.util.Scanner;
-
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-
-import org.w3c.dom.Document;
-import org.w3c.dom.NodeList;
+import rekkt.engine.GameEngine;
+import rekkt.engine.characters.Player;
+import rekkt.engine.util.Log;
+import rekkt.engine.util.Password;
+import rekkt.net.Connection;
+import rekkt.persistence.PlayerRecord;
+import rekkt.persistence.StoreException;
 
 /**
- * 
+ *
  * @author nlgatewood
+ * @Description One player's session: login / character creation, then the
+ * 				read-command loop. Runs on its own thread per connection.
  *
  */
 
-public class GameSession {
-	
-	private Parser commandParser;
-	private Player player;
-	private WorldMap mapO;
-	private String currentZone;
-	private Room currentRoom;
-	private NodeList itemsNodeList;
-	
+public class GameSession implements Runnable {
+
+	private static final Pattern NAME = Pattern.compile("[A-Za-z]{3,16}");
+	private static final Set<String> RESERVED = Set.of("all", "self", "me", "room", "inventory", "someone", "admin", "god", "new", "quit");
+	private static final int MAX_PASSWORD_TRIES = 3;
+	private static final int MAX_NAME_TRIES = 5;
+	private static final long LOGIN_TIMEOUT_MS = 2 * 60 * 1000L;		//whole login must finish within this
+	private static final int PLAY_IDLE_TIMEOUT_MS = 30 * 60 * 1000;
+	private static final String BANNER = loadBanner();
+
+	/** Password hashing is deliberately slow; cap how many run at once so floods can't pin the CPU. */
+	private static final Semaphore HASH_PERMITS = new Semaphore(2, true);
+
+	private final Connection conn;
+	private final GameEngine engine;
+	private final LoginLimiter limiter;
+	private long loginDeadline;
+
 	/*---------------------------------------------------------------------
 	 * CONSTRUCTOR
 	 *---------------------------------------------------------------------*/
-	public GameSession() {
-		
-		commandParser = new Parser();
-		currentZone = "1";
-	}
-	
-	/*---------------------------------------------------------------------
-	 * startGame() - Begin game
-	 *---------------------------------------------------------------------*/
-	public void startGame() {
-		
-		Scanner reader = new Scanner(System.in);
-		String inputLine = null;
-		
-		System.out.print("Welcome to Rekkt!\n"+
-						 "----------------------\n"+
-						 "1 - New Game\n"+
-						 "2 - Quit\n"+
-						 "> ");
-		
-		inputLine = reader.nextLine();
-		 
-		if(inputLine.equals("1")) {
-			
-			System.out.print("Please enter your name:");
-			inputLine = reader.nextLine();
-			
-			player = new Player(inputLine);
-			
-			loadGame(); 
-		}
-		else if(inputLine.equals("2")) {
-			
-			System.out.println("Thanks for playing!");
-		}
-	}
-	
-	/*---------------------------------------------------------------------
-	 * loadItemList() - 
-	 *---------------------------------------------------------------------*/
-	private NodeList loadItemList() {
-		
-		NodeList itemsList = null;
-		
-	    try {
-	    	File fXmlFile = new File("src/rekkt/lib/items/items.xml");
-	    	DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
-	    	DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
-	    	Document doc = dBuilder.parse(fXmlFile);
-	    			
-	    	doc.getDocumentElement().normalize();
-	    	
-	    	itemsList = doc.getElementsByTagName("item");
-	    } 
-	    catch (Exception e) {
-	    	e.printStackTrace();
-	    }
-	    
-	    return itemsList;
-	}
-	
-	/*---------------------------------------------------------------------
-	 * playGame() - play game
-	 *---------------------------------------------------------------------*/
-	private void loadGame() {
-		
-		boolean wantToQuit = false;
-		
-		mapO = new WorldMap();			//Create World Map
-		itemsNodeList = loadItemList(); // Create Item NodeList
-		
-		//Load Items into Map
-		mapO.addDefaultZoneItems(itemsNodeList);
-		
-		currentRoom = mapO.getZone(currentZone).getRoom("1001");
-		
+	public GameSession(Connection conn, GameEngine engine) {
 
-		currentRoom.printRoomDescription();
-		
-		do {
-			Command command = commandParser.createCommand();
-			wantToQuit = processCommand(command);
-			
-		} while(wantToQuit == false);
-		
-		System.out.println("Thank you for playing.  Good bye.");
+		this.conn = conn;
+		this.engine = engine;
+		this.limiter = engine.getLoginLimiter();
 	}
-	
+
 	/*---------------------------------------------------------------------
-	 * processCommand() - process the entered command
+	 * run() - Begin game
 	 *---------------------------------------------------------------------*/
-	private boolean processCommand(Command command) {
-		
-		boolean wantToQuit = false;
-		
-		boolean commandIsValid = command.getIsValid();
-		String commandWord = command.getCommandWord();
-		
-		
-		//ensure command is valid
-		if(!commandIsValid) {
-			
-			System.out.println("'"+commandWord+"' command not recognized");
-		}
-		
-		//Process "go" Command
-		if(commandWord.equals("go")) {
-			
-			moveCmd(command);
-		}
-		else if(commandWord.equals("inspect")) {
-			
-			inspectCmd(command);
-		}
-		else if(commandWord.equals("take")) {
-			
-			takeCmd(command);
-		}
-		else if(commandWord.equals("drop")) {
-			
-			dropCmd(command);
-		}	
-		else if(commandWord.equals("help")) {
-			
-			helpCmd(command);
-		}
-		else if(commandWord.equals("quit")) {
-			
-			wantToQuit = true;
-		}
-		
-		return wantToQuit;
-	}
-	
-	/*---------------------------------------------------------------------
-	 * moveCmd() - Process the 'go' command. Move to the specified room
-	 *---------------------------------------------------------------------*/
-	private void moveCmd(Command command){
-		
-		ArrayList<String> nextCommandWords = command.getNextCommandWords();
-		
-		if(nextCommandWords.size() == 0) {
-			
-			System.out.println("Go where?");
-			return;
-		}
-		
-		//run through the list of directions
-		for(String nextCommand : nextCommandWords) {
-			
-			//Get new Room - Move to new room if found
-			String newRoom = currentRoom.getExitRoom(nextCommand);
-			
-			if(newRoom != null) {
-				
-				currentRoom = mapO.getZone(currentZone).getRoom(newRoom);
-				currentRoom.printRoomDescription();
+	@Override
+	public void run() {
+
+		Player player = null;
+		boolean voluntary = false;
+
+		try {
+			conn.send(BANNER);
+			loginDeadline = System.currentTimeMillis() + LOGIN_TIMEOUT_MS;
+			player = login();
+
+			if(player == null) {
+				return;
 			}
-			else {
-				System.out.println("Can't go '"+nextCommand+"'");
+
+			conn.setReadTimeout(PLAY_IDLE_TIMEOUT_MS);
+
+			String line;
+			while((line = conn.readLine()) != null) {
+				if(!engine.execute(player, conn, line)) {
+					voluntary = true;
+					break;
+				}
 			}
-			
+		}
+		catch(IOException e) {
+			//connection dropped
+		}
+		catch(RuntimeException e) {
+			Log.error("Session crashed for " + conn.getRemoteAddress(), e);
+		}
+		finally {
+			if(player != null) {
+				engine.leaveWorld(player, conn, voluntary);
+			}
+			conn.close();
 		}
 	}
 
 	/*---------------------------------------------------------------------
-	 * inspectCmd() - Process the 'inspect' command. Inspect area, inventory,
-	 * 				  or character
+	 * login() - Ask for a name; log in or create a character.
+	 * 		Returns null if the player gave up, timed out or disconnected.
 	 *---------------------------------------------------------------------*/
-	private void inspectCmd(Command command) {
-		
-		String secondWord = command.getNextCommandWord(0);
-		
-		if(secondWord == null) {
-			
-			System.out.println("Inspect what?");
-			return;
-		}
-		
-		//Inspect the area
-		if(secondWord.equals("room")) {
-			
-			String thirdCommandWord = command.getNextCommandWord(1);
+	private Player login() throws IOException {
 
-			//If no item specified, inspect the room
-			if(thirdCommandWord != null) {
-				
-				String inspectItem = currentRoom.getRoomItemDescription(thirdCommandWord);
-				
-				if(inspectItem != null) {
-					
-					System.out.println(inspectItem);
-				}
-				else {
-					System.out.println("Can't find a "+thirdCommandWord+" to inspect.");
-				}
-			}
-			// Inspect the room
-			else {
-				currentRoom.printRoomDescription();
-			}
+		String ip = conn.getRemoteHost();
+
+		if(limiter.isIpBlocked(ip)) {
+			Log.warn("Refused login from blocked address " + ip);
+			conn.send("{R}Too many failed login attempts from your address. Please try again later.{x}\n");
+			return null;
 		}
-		//Inspect the players inventory
-		else if(secondWord.equals("inventory")) {
-			
-			player.printInventoryItems();
+
+		for(int attempt = 0; attempt < MAX_NAME_TRIES; attempt++) {
+
+			conn.send("\nBy what name are you known, adventurer? ");
+			String input = readLoginLine();
+
+			if(input == null) {
+				return null;
+			}
+
+			input = input.strip();
+
+			if(input.isEmpty()) {
+				attempt--;		//bounded by the login deadline
+				continue;
+			}
+			if(!NAME.matcher(input).matches() || RESERVED.contains(input.toLowerCase(Locale.ROOT))) {
+				conn.send("Names must be 3-16 letters with no spaces, numbers or symbols.\n");
+				continue;
+			}
+
+			String name = input.substring(0, 1).toUpperCase(Locale.ROOT) + input.substring(1).toLowerCase(Locale.ROOT);
+			PlayerRecord existing;
+
+			try {
+				existing = engine.getStore().load(name);
+			}
+			catch(StoreException e) {
+				Log.error("Login lookup failed", e);
+				conn.send("{R}The realm's archives are unavailable right now. Please try again later.{x}\n");
+				return null;
+			}
+
+			//Returning player
+			if(existing != null) {
+				return loginExisting(existing, ip);
+			}
+
+			//New player
+			conn.send("There is no adventurer named " + name + ". Create a new character? (y/n) ");
+			String yn = readLoginLine();
+
+			if(yn == null) {
+				return null;
+			}
+			if(!yn.strip().toLowerCase(Locale.ROOT).startsWith("y")) {
+				continue;
+			}
+
+			Player created = createCharacter(name, ip);
+			if(created != null) {
+				return created;
+			}
+			//else: disconnected/timed out (next read returns null) or name was taken; ask again
 		}
-		//Else, idk...
-		else {
-			System.out.println("Can't find a "+secondWord+" to inspect.");
+
+		conn.send("Farewell, traveller.\n");
+		return null;
+	}
+
+	private Player loginExisting(PlayerRecord rec, String ip) throws IOException {
+
+		for(int i = 0; i < MAX_PASSWORD_TRIES; i++) {
+
+			if(limiter.isIpBlocked(ip)) {
+				conn.send("{R}Too many failed login attempts from your address. Please try again later.{x}\n");
+				return null;
+			}
+
+			String pw = readPassword("Password: ");
+
+			if(pw == null) {
+				return null;
+			}
+			if(verify(pw, rec.passwordHash())) {
+				limiter.recordSuccess(rec.name());
+				return engine.enterWorld(rec, conn, false);
+			}
+
+			long delay = limiter.recordFailure(ip, rec.name());
+			Log.warn("Bad password for " + rec.name() + " from " + ip);
+			sleep(delay);
+			conn.send("{R}Incorrect password.{x}\n");
+		}
+
+		conn.send("Too many failed attempts. Goodbye.\n");
+		return null;
+	}
+
+	private Player createCharacter(String name, String ip) throws IOException {
+
+		while(true) {
+
+			String pw = readPassword("Choose a password (5+ characters): ");
+			if(pw == null) {
+				return null;
+			}
+			if(pw.length() < 5 || pw.length() > 64) {
+				conn.send("Passwords must be between 5 and 64 characters.\n");
+				continue;
+			}
+
+			String confirm = readPassword("Confirm password: ");
+			if(confirm == null) {
+				return null;
+			}
+			if(!pw.equals(confirm)) {
+				conn.send("Those passwords don't match. Let's try again.\n");
+				continue;
+			}
+
+			if(!limiter.tryCreate(ip)) {
+				Log.warn("Character creation limit reached for " + ip);
+				conn.send("{R}Too many new characters have been created from your address recently. Please try again later.{x}\n");
+				return null;
+			}
+
+			String hash = hash(pw);
+			if(hash == null) {
+				return null;
+			}
+
+			try {
+				PlayerRecord rec = engine.getStore().create(engine.newRecord(name, hash));
+
+				if(rec == null) {
+					conn.send("Someone just claimed the name " + name + "! Please choose another.\n");
+					return null;
+				}
+				Log.info("New character created: " + name + " from " + ip);
+				conn.send("\n{G}" + name + " the adventurer is born!{x}\n\n");
+				return engine.enterWorld(rec, conn, true);
+			}
+			catch(StoreException e) {
+				Log.error("Character creation failed", e);
+				conn.send("{R}The realm's archives are unavailable right now. Please try again later.{x}\n");
+				return null;
+			}
 		}
 	}
-	
+
 	/*---------------------------------------------------------------------
-	 * takeCmd() - Take item from environment
+	 * readLoginLine() - Read a line, but never past the login deadline.
+	 * 		Stops slow connections from holding a slot at the login prompt.
 	 *---------------------------------------------------------------------*/
-	private void takeCmd(Command command) {
-		
-		String secondWord = command.getNextCommandWord(0);
-		
-		if(secondWord == null) {
-			
-			System.out.println("Take what?");
-			return;
+	private String readLoginLine() throws IOException {
+
+		long remaining = loginDeadline - System.currentTimeMillis();
+
+		if(remaining <= 0) {
+			conn.send("\nLogin timed out. Goodbye.\n");
+			return null;
 		}
-		
-		//Take an item from your current room
-		if(secondWord.equals("room")) {
-			
-			String thirdCommandWord = command.getNextCommandWord(1);
-			
-			if(thirdCommandWord != null) {
-				
-				//Take item from environment
-				Item takeItem = currentRoom.getRoomItem(thirdCommandWord);
-					
-				if(takeItem != null) {
-						
-					player.addInventoryItem(takeItem);
-					System.out.println(takeItem.getName()+" added to your inventory");
-				}
-				else {
-					System.out.println("Can't find a "+thirdCommandWord+"to take");
-				}
-			}
-			//If item is not specified
-			else {
-				System.out.println("Take what from room?");
-			}
+		conn.setReadTimeout((int) Math.min(Integer.MAX_VALUE, remaining));
+		return conn.readLine();
+	}
+
+	/*---------------------------------------------------------------------
+	 * readPassword(prompt) - Read a line with echo turned off
+	 *---------------------------------------------------------------------*/
+	private String readPassword(String prompt) throws IOException {
+
+		conn.send(prompt);
+		conn.setEcho(false);
+
+		try {
+			return readLoginLine();
 		}
-		else {
-			System.out.println("Take what from where?");
+		finally {
+			conn.setEcho(true);
+			conn.send("\n");
 		}
 	}
-	
+
 	/*---------------------------------------------------------------------
-	 * dropCmd() - Drop item from your inventory into the current room
+	 * verify() / hash() - PBKDF2, limited to a couple at a time
 	 *---------------------------------------------------------------------*/
-	private void dropCmd(Command command) {
-		
-		String secondWord = command.getNextCommandWord(0);
-		
-		if(secondWord == null) {
-			
-			System.out.println("Drop what?");
-			return;
+	private static boolean verify(String pw, String storedHash) {
+
+		try {
+			HASH_PERMITS.acquire();
 		}
-		
-		Item item = player.getInventoryItem(secondWord);
-		
-		if(item != null) {
-			
-			currentRoom.addRoomItem(item);
+		catch(InterruptedException e) {
+			Thread.currentThread().interrupt();
+			return false;
 		}
-		else {
-			System.out.println(secondWord+" not found in player inventory");
+		try {
+			return Password.verify(pw, storedHash);
+		}
+		finally {
+			HASH_PERMITS.release();
 		}
 	}
-	
-	/*---------------------------------------------------------------------
-	 * helpCmd() - Process the 'help' command. Display Help screen
-	 *---------------------------------------------------------------------*/
-	private void helpCmd(Command command){
-		
-		System.out.println("\nHelp: Controls\n"+
-                "----------------------------------------------------------------------------------------------------------------\n"+
-                "go <north|south|east|west>                                   Move across the map\n"+
-                "quit                                                         Quit the game\n"+
-                "help                                                         Display the help screen\n"+
-                "inspect <area|inventory|[item name]|[character name]>        Inspect details about an area or item\n"+
-                "use [item name]                                              Use an item.  Must be in possession of that item\n"+
-                "take [item name]                                             Take an item from the area and put it in your inventory\n"+
-                "drop [item name]                                             Drop and item from your inventory into the area\n"+
-                "talk [character name]                                        Talk to a character in an area\n"+
-                "drink [item name]                                            Drink the specified item\n"+
-                "----------------------------------------------------------------------------------------------------------------\n");
+
+	private static String hash(String pw) {
+
+		try {
+			HASH_PERMITS.acquire();
+		}
+		catch(InterruptedException e) {
+			Thread.currentThread().interrupt();
+			return null;
+		}
+		try {
+			return Password.hash(pw);
+		}
+		finally {
+			HASH_PERMITS.release();
+		}
+	}
+
+	private static void sleep(long ms) {
+
+		try {
+			Thread.sleep(ms);
+		}
+		catch(InterruptedException e) {
+			Thread.currentThread().interrupt();
+		}
+	}
+
+	private static String loadBanner() {
+
+		try(InputStream in = GameSession.class.getResourceAsStream("/rekkt/lib/banner.txt")) {
+			return in == null ? "Welcome to Rekkt!\n" : new String(in.readAllBytes(), StandardCharsets.UTF_8);
+		}
+		catch(IOException e) {
+			return "Welcome to Rekkt!\n";
+		}
 	}
 }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	The world: every zone file in this folder that should be loaded.
+	Room ids must be unique across all zones. Exits may point into other zones.
+-->
+<world>
+	<name>the Vale of Rekkt</name>
+	<startroom>1001</startroom>
+	<respawnroom>1006</respawnroom>
+	<zones>
+		<zone>thornwick</zone>
+		<zone>whispering_woods</zone>
+		<zone>forgotten_crypt</zone>
+	</zones>
+</world>

@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	NPC definitions. Place them in rooms with <npc>ID</npc> in a zone file.
+	  hostile:     can be attacked
+	  aggressive:  attacks players on sight
+	  wanders:     drifts between rooms in its zone
+	  respawn:     seconds after death before it returns (default 90)
+	  dialogue:    lines cycled through by 'talk'. Lines starting with '*' are actions.
+	  shop:        item ids for sale ('list', 'buy', 'sell')
+	  loot:        items dropped on death, chance in percent
+-->
+<npcs>
+
+	<!-- ================= Thornwick Village ================= -->
+	<npc id="N001">
+		<name>Tobias the town crier</name>
+		<keywords>tobias crier town</keywords>
+		<roomdesc>Tobias the town crier stands by the fountain, ringing a brass bell.</roomdesc>
+		<description>A round-bellied man in a faded red coat, clutching a bell and a scroll of announcements. His voice could wake the dead. It has, allegedly.</description>
+		<hp>40</hp>
+		<dialogue>
+			<line>Hear ye, hear ye! Welcome to Thornwick, traveller! Borin's smithy is up the north road, and Pell's shop is just across from it.</line>
+			<line>Goblins! Goblins in the Whispering Woods, east of the gate! Captain Hale is offering a reward for their chieftain!</line>
+			<line>If you're hurt, rest a while, or visit the Temple of Dawn to the north. Sister Elowen will see you right.</line>
+			<line>The Rusty Tankard serves the finest stew in the valley! Also the only stew in the valley.</line>
+			<line>The old well south of town has been sealed for a hundred years. Nobody remembers why. Nobody wants to.</line>
+		</dialogue>
+	</npc>
+
+	<npc id="N002">
+		<name>Sister Elowen</name>
+		<keywords>elowen sister priestess</keywords>
+		<roomdesc>Sister Elowen kneels in prayer before the altar, her white robes pooling around her.</roomdesc>
+		<description>A serene woman with silver-streaked hair and kind, tired eyes. A golden sunburst hangs at her throat.</description>
+		<hp>60</hp>
+		<dialogue>
+			<line>The Dawn watches over all who wander, child. Should you fall in battle, its light will bring you back here.</line>
+			<line>Death has a price, though: those who return often find their purses lighter. The Dawn is merciful, not charitable.</line>
+			<line>Long ago, a warlord was buried beneath Thornwick with all his cruelty. The Elders sealed the old well to keep him there.</line>
+			<line>Rest here as long as you need. Wounds close faster when you are not fighting.</line>
+		</dialogue>
+	</npc>
+
+	<npc id="N003">
+		<name>Borin the smith</name>
+		<keywords>borin smith blacksmith dwarf</keywords>
+		<roomdesc>Borin the smith, a soot-streaked dwarf, hammers at a glowing blade.</roomdesc>
+		<description>A barrel-chested dwarf with a braided red beard tucked into his leather apron. His forearms are a map of old burns.</description>
+		<hp>120</hp>
+		<dialogue>
+			<line>Hmph. Customer, is it? Type 'list' and see what you can afford. Which I'd wager is not much.</line>
+			<line>A good blade's worth more than a good plan. Ask anyone who's met a goblin.</line>
+			<line>That axe on the wall? Dwarven make. Forged by me, so obviously it's the best in the valley.</line>
+		</dialogue>
+		<shop>
+			<item>W002</item>
+			<item>W004</item>
+			<item>W008</item>
+			<item>W005</item>
+		</shop>
+	</npc>
+
+	<npc id="N004">
+		<name>Pell the merchant</name>
+		<keywords>pell merchant shopkeeper</keywords>
+		<roomdesc>Pell the merchant leans on the counter, counting coins with nimble fingers.</roomdesc>
+		<description>A wiry, smiling man with ink-stained fingers and a waistcoat with far too many pockets.</description>
+		<hp>40</hp>
+		<dialogue>
+			<line>Welcome, welcome! Potions, packs, provisions. Type 'list' to browse. I also buy, of course, at very fair prices.</line>
+			<line>Wolf pelts, goblin ears, shiny rings... bring me anything of value from the woods and I'll make it worth your while. Half its worth, specifically.</line>
+			<line>A satchel is a wise investment. A full pack means you can carry home more loot to sell me!</line>
+		</dialogue>
+		<shop>
+			<item>F001</item>
+			<item>F003</item>
+			<item>D002</item>
+			<item>D003</item>
+			<item>C001</item>
+			<item>C002</item>
+		</shop>
+	</npc>
+
+	<npc id="N005">
+		<name>Marla the barkeep</name>
+		<keywords>marla barkeep bartender innkeeper</keywords>
+		<roomdesc>Marla the barkeep polishes a tankard behind the bar, watching everyone.</roomdesc>
+		<description>A broad-shouldered woman with a nose that's been broken at least twice and a laugh you can hear from the square.</description>
+		<hp>70</hp>
+		<dialogue>
+			<line>What'll it be, love? Ale or stew? Type 'list'.</line>
+			<line>Some kid lost a yo-yo upstairs in the loft. Room's been empty since the last fellow left in a hurry. Help yourself to whatever he left.</line>
+			<line>Old Oswin the hermit lives out by the great oak in the woods. Mad as a hatter, but he knows things about this valley.</line>
+			<line>Captain Hale says the goblins took to living underground, beneath their camp. Nasty business.</line>
+		</dialogue>
+		<shop>
+			<item>D001</item>
+			<item>F002</item>
+		</shop>
+	</npc>
+
+	<npc id="N006">
+		<name>a scruffy stray dog</name>
+		<keywords>dog stray mutt scruffy</keywords>
+		<roomdesc>A scruffy stray dog sniffs around for scraps.</roomdesc>
+		<description>A shaggy brown mutt with one floppy ear and an optimistic tail.</description>
+		<hp>15</hp>
+		<wanders>true</wanders>
+		<dialogue>
+			<line>*wags its tail hopefully.</line>
+			<line>*sniffs your pockets for bread.</line>
+			<line>*rolls over for a belly rub.</line>
+		</dialogue>
+	</npc>
+
+	<npc id="N007">
+		<name>Captain Hale</name>
+		<keywords>captain hale guard</keywords>
+		<roomdesc>Captain Hale of the town guard stands watch, hand resting on her sword.</roomdesc>
+		<description>A tall, weathered woman in a dented breastplate. She has the calm look of someone who has seen a lot of trouble and dealt with all of it.</description>
+		<hp>150</hp>
+		<dialogue>
+			<line>The Whispering Woods lie east. Rats and wolves near the edge; goblins deeper in, past the ruins.</line>
+			<line>Their chieftain, Gruk, has a den beneath the goblin camp. Kill him and you'll be a hero. Go in under-equipped and you'll be a snack.</line>
+			<line>Word of advice: buy a proper weapon from Borin and some potions from Pell before you go hunting goblins.</line>
+			<line>If you find any strange keys on that brute Gruk, don't go poking around the old well. ...You're going to anyway, aren't you.</line>
+		</dialogue>
+	</npc>
+
+	<!-- ================= Whispering Woods ================= -->
+	<npc id="N008">
+		<name>a giant rat</name>
+		<keywords>rat giant</keywords>
+		<roomdesc>A giant rat, the size of a small dog, gnaws on something unpleasant.</roomdesc>
+		<description>Matted fur, yellow teeth and a long pink tail. It eyes you with beady contempt.</description>
+		<hp>12</hp>
+		<damage>3</damage>
+		<xp>15</xp>
+		<gold>4</gold>
+		<hostile>true</hostile>
+		<wanders>true</wanders>
+		<respawn>45</respawn>
+	</npc>
+
+	<npc id="N009">
+		<name>a grey wolf</name>
+		<keywords>wolf grey</keywords>
+		<roomdesc>A grey wolf circles here, hackles raised, growling low.</roomdesc>
+		<description>Lean and hungry, with pale yellow eyes. It moves with terrible patience.</description>
+		<hp>26</hp>
+		<damage>5</damage>
+		<xp>35</xp>
+		<gold>0</gold>
+		<hostile>true</hostile>
+		<aggressive>true</aggressive>
+		<respawn>90</respawn>
+		<loot>
+			<item chance="70">M006</item>
+		</loot>
+	</npc>
+
+	<npc id="N010">
+		<name>a forest sprite</name>
+		<keywords>sprite forest fairy</keywords>
+		<roomdesc>A tiny forest sprite flits between the mushrooms, trailing green light.</roomdesc>
+		<description>A creature no bigger than your hand, with dragonfly wings and a mischievous grin.</description>
+		<hp>10</hp>
+		<dialogue>
+			<line>Hee hee! Big clumsy feet! The silvery herbs in this glade will heal you if you eat them. Take some. They grow back!</line>
+			<line>The wolves in the ruins bite. The goblins bite harder. The things under the town bite hardest of all!</line>
+			<line>*giggles and turns a somersault in mid-air.</line>
+		</dialogue>
+	</npc>
+
+	<npc id="N011">
+		<name>Oswin the hermit</name>
+		<keywords>oswin hermit old man</keywords>
+		<roomdesc>Oswin the hermit sits cross-legged among the roots, muttering to a squirrel.</roomdesc>
+		<description>An ancient man with a beard down to his knees and leaves in his hair. His eyes are sharper than the rest of him suggests.</description>
+		<hp>50</hp>
+		<dialogue>
+			<line>Eh? A visitor? The squirrel said you'd come. The squirrel is usually wrong, so well done.</line>
+			<line>Long before Thornwick, the Skeletal Warlord ruled this valley. When he finally fell, they buried him deep, with his great sword Bonecleaver.</line>
+			<line>The Elders sealed his crypt beneath the old well and gave the key to someone they trusted. Then the goblins took it. Gruk wears it on his belt, the fool.</line>
+			<line>Bonecleaver is the finest blade ever forged in this valley. But the Warlord does not give it up easily. Go strong, or don't go at all.</line>
+		</dialogue>
+	</npc>
+
+	<npc id="N012">
+		<name>a goblin scout</name>
+		<keywords>goblin scout</keywords>
+		<roomdesc>A goblin scout crouches here, sharpening a crude knife.</roomdesc>
+		<description>A wiry green creature with oversized ears and a nasty grin, dressed in stolen scraps.</description>
+		<hp>28</hp>
+		<damage>5</damage>
+		<xp>40</xp>
+		<gold>10</gold>
+		<hostile>true</hostile>
+		<aggressive>true</aggressive>
+		<respawn>90</respawn>
+		<loot>
+			<item chance="50">M005</item>
+			<item chance="10">W002</item>
+		</loot>
+	</npc>
+
+	<npc id="N013">
+		<name>a goblin warrior</name>
+		<keywords>goblin warrior</keywords>
+		<roomdesc>A goblin warrior in rusted chainmail guards the tunnel, spear in hand.</roomdesc>
+		<description>Bigger and meaner than the scouts, with a jagged scar across its snout.</description>
+		<hp>45</hp>
+		<damage>7</damage>
+		<xp>65</xp>
+		<gold>18</gold>
+		<hostile>true</hostile>
+		<aggressive>true</aggressive>
+		<respawn>120</respawn>
+		<loot>
+			<item chance="50">M005</item>
+			<item chance="20">D002</item>
+		</loot>
+	</npc>
+
+	<npc id="N014">
+		<name>Gruk the goblin chieftain</name>
+		<keywords>gruk goblin chieftain chief</keywords>
+		<roomdesc>Gruk the goblin chieftain lounges on a throne of stolen junk, a rusted key hanging from his belt.</roomdesc>
+		<description>Twice the size of any other goblin and wearing a cooking pot as a crown. He hefts a cleaver as big as you are.</description>
+		<hp>95</hp>
+		<damage>10</damage>
+		<xp>180</xp>
+		<gold>60</gold>
+		<hostile>true</hostile>
+		<aggressive>true</aggressive>
+		<respawn>300</respawn>
+		<loot>
+			<item chance="100">K001</item>
+			<item chance="100">W006</item>
+		</loot>
+	</npc>
+
+	<!-- ================= Forgotten Crypt ================= -->
+	<npc id="N015">
+		<name>a rattling skeleton</name>
+		<keywords>skeleton rattling bones</keywords>
+		<roomdesc>A rattling skeleton shambles here, clutching a notched sword.</roomdesc>
+		<description>Yellowed bones held together by spite and ancient magic. Blue fire flickers in its eye sockets.</description>
+		<hp>50</hp>
+		<damage>8</damage>
+		<xp>75</xp>
+		<gold>12</gold>
+		<hostile>true</hostile>
+		<aggressive>true</aggressive>
+		<respawn>120</respawn>
+	</npc>
+
+	<npc id="N016">
+		<name>a moaning wraith</name>
+		<keywords>wraith moaning ghost spirit</keywords>
+		<roomdesc>A moaning wraith drifts through the air, its tattered shroud trailing.</roomdesc>
+		<description>A shape of cold grey mist with a face full of sorrow and hunger. The temperature drops as it nears.</description>
+		<hp>70</hp>
+		<damage>11</damage>
+		<xp>110</xp>
+		<gold>20</gold>
+		<hostile>true</hostile>
+		<aggressive>true</aggressive>
+		<respawn>150</respawn>
+		<loot>
+			<item chance="30">D002</item>
+		</loot>
+	</npc>
+
+	<npc id="N017">
+		<name>the Skeletal Warlord</name>
+		<keywords>warlord skeletal skeleton lord</keywords>
+		<roomdesc>The Skeletal Warlord rises from his sarcophagus, Bonecleaver gripped in bony hands!</roomdesc>
+		<description>A towering skeleton in blackened plate armour, a crown of iron fused to his skull. Bonecleaver's runes blaze in his grip.</description>
+		<hp>170</hp>
+		<damage>14</damage>
+		<xp>450</xp>
+		<gold>150</gold>
+		<hostile>true</hostile>
+		<aggressive>true</aggressive>
+		<respawn>600</respawn>
+		<loot>
+			<item chance="100">W007</item>
+			<item chance="50">D003</item>
+		</loot>
+	</npc>
+
+</npcs>

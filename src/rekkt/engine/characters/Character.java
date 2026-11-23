@@ -1,82 +1,118 @@
 package rekkt.engine.characters;
 
 import java.util.ArrayList;
-import rekkt.engine.items.*;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
+
+import rekkt.engine.items.Item;
+import rekkt.engine.maps.Room;
 
 /**
  * 
  * @author nlgatewood
+ * @Description Anything with a name, hit points and an inventory that lives
+ * 				in a room: players and NPCs.
  *
  */
 
-public class Character {
+public abstract class Character {
 	
-	private String name;
-	private ArrayList<Item> inventory;
+	private final String name;
+	protected final List<Item> inventory;
+	private int hp;
+	private int maxHp;
+	private Room room;
+	private Character fighting;
 
 	/*---------------------------------------------------------------------
 	 * CONSTRUCTOR
 	 *---------------------------------------------------------------------*/
-	public Character(String name) {
+	public Character(String name, int maxHp) {
 		
 		this.name = name;
+		this.maxHp = maxHp;
+		this.hp = maxHp;
 		inventory = new ArrayList<Item>();
 	}
 	
 	/*---------------------------------------------------------------------
-	 * addInventory(Item item) - Add to inventory
+	 * send(text) - Deliver a line of text to this character (no-op for NPCs)
 	 *---------------------------------------------------------------------*/
-	protected void addInventoryItem(Item item) {
+	public abstract void send(String text);
 	
+	/*---------------------------------------------------------------------
+	 * matches(query) - Does the given word refer to this character?
+	 *---------------------------------------------------------------------*/
+	public abstract boolean matches(String query);
+	
+	/*---------------------------------------------------------------------
+	 * rollDamage(rng) - Damage dealt by one successful hit
+	 *---------------------------------------------------------------------*/
+	public abstract int rollDamage(Random rng);
+	
+	/*---------------------------------------------------------------------
+	 * canCarry(item) - Is there room for this item?
+	 *---------------------------------------------------------------------*/
+	public abstract boolean canCarry(Item item);
+	
+	/*---------------------------------------------------------------------
+	 * addInventoryItem(Item item) - Add to inventory if there's room
+	 *---------------------------------------------------------------------*/
+	public boolean addInventoryItem(Item item) {
+	
+		if(!canCarry(item)) {
+			return false;
+		}
+		inventory.add(item);
+		return true;
+	}
+	
+	/*---------------------------------------------------------------------
+	 * forceAddInventoryItem(item) - Add ignoring limits (loading saves)
+	 *---------------------------------------------------------------------*/
+	public void forceAddInventoryItem(Item item) {
+		
 		inventory.add(item);
 	}
 	
 	/*---------------------------------------------------------------------
-	 * getInventoryItem(String itemName) - get item from player's inventory
+	 * findInventoryItem(query) - Find (without removing) an item by name
 	 *---------------------------------------------------------------------*/
-	public Item getInventoryItem(String itemName) {
+	public Item findInventoryItem(String query) {
 	
 		for(Item item : inventory) {
-			
-			if(item.getName().toUpperCase().equals(itemName.toUpperCase())) {
-				
-				inventory.remove(item);
+			if(item.matches(query)) {
 				return item;
 			}
 		}
-		
 		return null;
 	}
 	
 	/*---------------------------------------------------------------------
-	 * getInventoryItemDescription(String itemName) - get item from player's inventory
+	 * removeInventoryItem(item) - Remove this exact item from inventory
 	 *---------------------------------------------------------------------*/
-	public String getInventoryItemDescription(String itemName) {
+	public boolean removeInventoryItem(Item item) {
+		
+		return inventory.remove(item);
+	}
 	
+	/*---------------------------------------------------------------------
+	 * hasItemWithId(id) - Used for keys
+	 *---------------------------------------------------------------------*/
+	public Item findItemById(String id) {
+		
 		for(Item item : inventory) {
-			
-			if(item.getName().toUpperCase().equals(itemName.toUpperCase())) {
-				
-				return item.getDescription();
+			if(item.getId().equals(id)) {
+				return item;
 			}
 		}
-		
 		return null;
 	}
 
-	/*---------------------------------------------------------------------
-	 * printInventoryItems() - Print a list of inventory items
-	 *---------------------------------------------------------------------*/
-	public void printInventoryItems() {
+	public List<Item> getInventory() {
 		
-		System.out.println("**************Inventory Items**************");
-		
-		for(Item item : inventory) {
-			
-			System.out.println(item.getName());
-		}
-		
-		System.out.println("*******************************************");
+		return Collections.unmodifiableList(inventory);
 	}
 
 	/*---------------------------------------------------------------------
@@ -85,6 +121,86 @@ public class Character {
 	public int getInventorySize() {
 		
 		return inventory.size();
+	}
+	
+	/*---------------------------------------------------------------------
+	 * Hit points
+	 *---------------------------------------------------------------------*/
+	public int getHp() {
+		
+		return hp;
+	}
+	
+	public int getMaxHp() {
+		
+		return maxHp;
+	}
+	
+	public void setHp(int hp) {
+		
+		this.hp = Math.min(hp, maxHp);
+	}
+	
+	protected void setMaxHp(int maxHp) {
+		
+		this.maxHp = maxHp;
+	}
+	
+	public void damage(int amount) {
+		
+		hp -= amount;
+	}
+	
+	/*---------------------------------------------------------------------
+	 * heal(amount) - Returns how many hit points were actually restored
+	 *---------------------------------------------------------------------*/
+	public int heal(int amount) {
+		
+		int before = hp;
+		hp = Math.min(maxHp, hp + amount);
+		return hp - before;
+	}
+	
+	public boolean isAlive() {
+		
+		return hp > 0;
+	}
+	
+	/*---------------------------------------------------------------------
+	 * healthDescription() - "is in perfect health", "is badly wounded"...
+	 *---------------------------------------------------------------------*/
+	public String healthDescription() {
+		
+		int pct = maxHp <= 0 ? 0 : hp * 100 / maxHp;
+		
+		if(pct >= 100) return "is in perfect health";
+		if(pct >= 75)  return "has a few scratches";
+		if(pct >= 50)  return "is wounded";
+		if(pct >= 25)  return "is badly wounded";
+		return "is near death";
+	}
+	
+	/*---------------------------------------------------------------------
+	 * Location and combat
+	 *---------------------------------------------------------------------*/
+	public Room getRoom() {
+		
+		return room;
+	}
+	
+	public void setRoom(Room room) {
+		
+		this.room = room;
+	}
+	
+	public Character getFighting() {
+		
+		return fighting;
+	}
+	
+	public void setFighting(Character fighting) {
+		
+		this.fighting = fighting;
 	}
 	
 	/*---------------------------------------------------------------------

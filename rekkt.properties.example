@@ -1,0 +1,18 @@
+# Copy to rekkt.properties and fill in. rekkt.properties is git-ignored.
+server.bind=0.0.0.0
+server.port=4040
+server.maxConnections=50
+# Max simultaneous connections from one IP address (if you put nginx in front, raise this: all traffic will come from 127.0.0.1)
+server.maxConnectionsPerAddress=5
+
+# PostgreSQL. Set db.enabled=false to run without saving characters.
+db.enabled=true
+db.url=jdbc:postgresql://127.0.0.1:5432/rekkt
+db.user=rekkt
+db.password=CHANGE_ME
+# (or set the REKKT_DB_PASSWORD environment variable instead)
+
+# Browser client: http://<server-ip>:4080/
+web.enabled=true
+web.bind=0.0.0.0
+web.port=4080

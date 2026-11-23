@@ -1,25 +1,24 @@
 package rekkt.engine.command;
 
-import java.io.File;
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import org.w3c.dom.Document;
-import org.w3c.dom.NodeList;
-import org.w3c.dom.Node;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Set;
+
 import org.w3c.dom.Element;
 
-import java.util.ArrayList;
-import java.util.HashMap;
+import rekkt.engine.util.XmlUtil;
 
 /**
  * 
  * @author nlgatewood
+ * @Description Valid commands and aliases, loaded from
+ * 				lib/command/ValidCommands.xml and ValidCommandAliases.xml
  *
  */
 
 public class CommandValidator {
 
-	private ArrayList<String> validCommands;
+	private Set<String> validCommands;
 	private HashMap<String,String> validCommandAliases;
 	
 	/*---------------------------------------------------------------------
@@ -27,7 +26,7 @@ public class CommandValidator {
 	 *---------------------------------------------------------------------*/
 	public CommandValidator() {
 		
-		validCommands = new ArrayList<String>();
+		validCommands = new HashSet<String>();
 		validCommandAliases = new HashMap<String,String>();
 		loadValidCommands();
 		loadCommandAliases();
@@ -38,103 +37,44 @@ public class CommandValidator {
 	 *---------------------------------------------------------------------*/
 	public boolean validateCommand(String commandWord) {
 		
-		//Loop through valid commands; return true if matched
-		for(String validCommandWord : validCommands) {
-			
-			if(commandWord.equals(validCommandWord)) {
-				
-				return true;
-			}
-		}
-		
-		return false;
+		return validCommands.contains(commandWord);
 	}
 	
 	/*---------------------------------------------------------------------
-	 * getCommandAlias(commandWord) - 
+	 * getCommandAlias(commandWord) - "n" -> "north"; unknown words unchanged
 	 *---------------------------------------------------------------------*/
 	public String getCommandAlias(String commandWord) {
 		
-		String aliasedCommand = null;
-		
-		if(validCommandAliases.containsKey(commandWord)) {
-			
-			aliasedCommand = validCommandAliases.get(commandWord);
-		}
-		else {
-			aliasedCommand = commandWord;
-		}
-		
-
-		return aliasedCommand;
+		return validCommandAliases.getOrDefault(commandWord, commandWord);
 	}
 	
 	/*---------------------------------------------------------------------
-	 * loadValidCommands() - Loads the arraylist with valid commands 
+	 * loadValidCommands() - Loads the set with valid commands 
 	 *---------------------------------------------------------------------*/
 	private void loadValidCommands() {
 				
-	    try {
-
-	    	File fXmlFile = new File("src/rekkt/lib/command/ValidCommands.xml");
-	    	DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
-	    	DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
-	    	Document doc = dBuilder.parse(fXmlFile);
-	    			
-	    	doc.getDocumentElement().normalize();
-	    			
-	    	NodeList nList = doc.getElementsByTagName("command");
-
-	    	for(int x=0; x<nList.getLength(); x++) {
-	    	
-	    		Node nNode = nList.item(x);
-	    		
-	    		if(nNode.getNodeType() == Node.ELEMENT_NODE){
-	    			
-	    			Element eElement = (Element) nNode;
-	    			
-	    			validCommands.add(eElement.getElementsByTagName("value").item(0).getTextContent());
-	    		}
-	    	}	    	
-	    } 
-	    catch (Exception e) {
-	    	e.printStackTrace();
-	    }  
+		Element root = XmlUtil.load("/rekkt/lib/command/ValidCommands.xml");
+		
+		for(Element e : XmlUtil.children(root, "command")) {
+			validCommands.add(XmlUtil.text(e, "value", ""));
+		}
 	}
 	
 	/*---------------------------------------------------------------------
-	 * loadCommandAliases() - 
+	 * loadCommandAliases() - Loads alias -> command map
 	 *---------------------------------------------------------------------*/
 	private void loadCommandAliases() {
 		
-	    try {
-
-	    	File fXmlFile = new File("src/rekkt/lib/command/ValidCommandAliases.xml");
-	    	DocumentBuilderFactory dbFactory = DocumentBuilderFactory.newInstance();
-	    	DocumentBuilder dBuilder = dbFactory.newDocumentBuilder();
-	    	Document doc = dBuilder.parse(fXmlFile);
-	    			
-	    	doc.getDocumentElement().normalize();
-	    			
-	    	NodeList nList = doc.getElementsByTagName("command");
-
-	    	for(int x=0; x<nList.getLength(); x++) {
-	    	
-	    		Node nNode = nList.item(x);
-	    		
-	    		if(nNode.getNodeType() == Node.ELEMENT_NODE){
-	    			
-	    			Element eElement = (Element) nNode;
-	    			
-	    			String command = eElement.getElementsByTagName("value").item(0).getTextContent();
-	    			String alias = eElement.getElementsByTagName("alias").item(0).getTextContent();
-	    			
-	    			validCommandAliases.put(alias, command);
-	    		}
-	    	}	    	
-	    } 
-	    catch (Exception e) {
-	    	e.printStackTrace();
-	    }  
+		Element root = XmlUtil.load("/rekkt/lib/command/ValidCommandAliases.xml");
+		
+		for(Element e : XmlUtil.children(root, "command")) {
+			
+			String command = XmlUtil.text(e, "value", "");
+			
+			//An entry may list several <alias> tags
+			for(Element alias : XmlUtil.children(e, "alias")) {
+				validCommandAliases.put(alias.getTextContent().strip(), command);
+			}
+		}
 	}
 }

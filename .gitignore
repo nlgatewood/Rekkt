@@ -1,1 +1,25 @@
+# Build output
 /bin/
+/build/
+/out/
+*.class
+*.jar
+
+# Local config - contains the database password (see rekkt.properties.example)
+/rekkt*.properties
+.env
+*.env
+
+# Logs and JVM crash dumps (crash dumps can include memory/environment contents)
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+# Editors / OS
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+.DS_Store
+Thumbs.db

@@ -12,15 +12,20 @@ public class Command {
 
 	private String commandWord;
 	private ArrayList<String> nextCommandWords;
+	private String rawArgs;
 	private boolean isValid;
 	
 	/*---------------------------------------------------------------------
 	 * CONSTRUCTOR
+	 * 	commandWord      - first word, lowercased and alias-resolved
+	 * 	nextCommandWords - remaining words, lowercased
+	 * 	rawArgs          - remaining text exactly as typed (for 'say' etc.)
 	 *---------------------------------------------------------------------*/
-	public Command(String commandWord, ArrayList<String> nextCommandWords) {
+	public Command(String commandWord, ArrayList<String> nextCommandWords, String rawArgs) {
 		
 		this.commandWord = commandWord;
 		this.nextCommandWords = nextCommandWords;
+		this.rawArgs = rawArgs;
 	}
 	
 	/*---------------------------------------------------------------------
@@ -32,7 +37,7 @@ public class Command {
 	}
 	
 	/*---------------------------------------------------------------------
-	 * getNextCommandWords() - Return commandWord
+	 * getNextCommandWords() - Return all words after the command
 	 *---------------------------------------------------------------------*/
 	public ArrayList<String> getNextCommandWords() {
 		
@@ -40,7 +45,7 @@ public class Command {
 	}
 	
 	/*---------------------------------------------------------------------
-	 * getNextCommandWord() - Return commandWord
+	 * getNextCommandWord() - Return word at pos (0 = word after command)
 	 *---------------------------------------------------------------------*/
 	public String getNextCommandWord(int pos) {
 		
@@ -52,6 +57,14 @@ public class Command {
 		}
 		
 		return nextCommand;
+	}
+	
+	/*---------------------------------------------------------------------
+	 * getRawArgs() - Everything after the command word, original case
+	 *---------------------------------------------------------------------*/
+	public String getRawArgs() {
+		
+		return rawArgs;
 	}
 	
 	/*---------------------------------------------------------------------

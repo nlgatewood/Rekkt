@@ -1,13 +1,239 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Item definitions.
+	  type:        misc | weapon | food | drink | container | key
+	  name:        shown in sentences ("You take a rusty dagger.")
+	  keywords:    extra words players can use to refer to it
+	  value:       shop price in gold (shops buy back at half; 0 = unsellable)
+	  damage:      weapons - max damage per hit
+	  heal:        food/drink - hit points restored
+	  capacity:    containers - extra inventory slots
+	  fixed:       misc - true means it can't be picked up (scenery)
+-->
 <items>
-	<item id="I00001">
-		<name>Knife</name>
-		<description>A rusty, old kitchen knife</description>
-		<type>misc</type>
+
+	<!-- ========== Weapons ========== -->
+	<item id="W001">
+		<type>weapon</type>
+		<name>a kitchen knife</name>
+		<keywords>rusty old</keywords>
+		<description>A rusty, old kitchen knife. Better than bare fists. Barely.</description>
+		<damage>3</damage>
+		<value>2</value>
 	</item>
-	<item id="I00002">
-		<name>Yo-Yo</name>
-		<description>A pink yoyo</description>
-		<type>misc</type>
+	<item id="W002">
+		<type>weapon</type>
+		<name>an iron dagger</name>
+		<keywords>knife blade</keywords>
+		<description>A plain, sturdy dagger with a leather-wrapped grip. Quick in the hand.</description>
+		<damage>4</damage>
+		<value>15</value>
 	</item>
+	<item id="W003">
+		<type>weapon</type>
+		<name>a stout stick</name>
+		<keywords>club branch</keywords>
+		<description>A heavy length of oak, knobbed at one end. Someone has carved "BONK" into it.</description>
+		<damage>3</damage>
+		<value>1</value>
+	</item>
+	<item id="W004">
+		<type>weapon</type>
+		<name>a steel shortsword</name>
+		<keywords>sword blade</keywords>
+		<description>A well-balanced shortsword with Borin's anvil mark stamped near the hilt.</description>
+		<damage>7</damage>
+		<value>45</value>
+	</item>
+	<item id="W005">
+		<type>weapon</type>
+		<name>a dwarven battle axe</name>
+		<keywords>axe</keywords>
+		<description>A broad, double-bitted axe. Heavy, brutal and beautifully made.</description>
+		<damage>10</damage>
+		<value>120</value>
+	</item>
+	<item id="W006">
+		<type>weapon</type>
+		<name>Gruk's cleaver</name>
+		<keywords>cleaver goblin crude</keywords>
+		<description>A crude slab of sharpened iron with a bone handle. It smells of goblin. Surprisingly effective.</description>
+		<damage>9</damage>
+		<value>40</value>
+	</item>
+	<item id="W007">
+		<type>weapon</type>
+		<name>Bonecleaver, the Warlord's greatsword</name>
+		<keywords>bonecleaver greatsword sword warlord</keywords>
+		<description>A massive blade of black steel. Faint runes along the fuller pulse with a cold, pale light. It hums when held.</description>
+		<damage>16</damage>
+		<value>300</value>
+	</item>
+	<item id="W008">
+		<type>weapon</type>
+		<name>an ash spear</name>
+		<keywords>spear</keywords>
+		<description>A long ash-wood spear tipped with a leaf-shaped steel head.</description>
+		<damage>8</damage>
+		<value>70</value>
+	</item>
+
+	<!-- ========== Food & drink ========== -->
+	<item id="F001">
+		<type>food</type>
+		<name>a loaf of bread</name>
+		<keywords>loaf bread</keywords>
+		<description>A crusty brown loaf, still faintly warm.</description>
+		<heal>5</heal>
+		<value>3</value>
+	</item>
+	<item id="F002">
+		<type>food</type>
+		<name>a bowl of hearty stew</name>
+		<keywords>stew bowl</keywords>
+		<description>Thick with potatoes and something that was probably once a rabbit.</description>
+		<heal>12</heal>
+		<value>8</value>
+	</item>
+	<item id="F003">
+		<type>food</type>
+		<name>a healing herb</name>
+		<keywords>herb leaf green</keywords>
+		<description>A sprig of silvery-green leaves that smell of mint and rain. Chewing it is said to close wounds.</description>
+		<heal>10</heal>
+		<value>5</value>
+	</item>
+	<item id="D001">
+		<type>drink</type>
+		<name>a mug of ale</name>
+		<keywords>mug ale beer</keywords>
+		<description>Foamy, brown and only slightly watered down.</description>
+		<heal>2</heal>
+		<value>2</value>
+	</item>
+	<item id="D002">
+		<type>drink</type>
+		<name>a healing potion</name>
+		<keywords>potion red vial</keywords>
+		<description>A small glass vial of glowing red liquid.</description>
+		<heal>25</heal>
+		<value>20</value>
+	</item>
+	<item id="D003">
+		<type>drink</type>
+		<name>a greater healing potion</name>
+		<keywords>potion greater golden vial</keywords>
+		<description>A stoppered flask of shimmering golden liquid. Expensive, and worth it.</description>
+		<heal>60</heal>
+		<value>60</value>
+	</item>
+
+	<!-- ========== Bags ========== -->
+	<item id="C001">
+		<type>container</type>
+		<name>an old leather pack</name>
+		<keywords>pack bag backpack leather</keywords>
+		<description>A scuffed leather pack with one good strap. It'll hold a few more things.</description>
+		<capacity>4</capacity>
+		<value>10</value>
+	</item>
+	<item id="C002">
+		<type>container</type>
+		<name>a canvas satchel</name>
+		<keywords>satchel bag canvas</keywords>
+		<description>A roomy, waxed-canvas satchel with plenty of pockets.</description>
+		<capacity>6</capacity>
+		<value>30</value>
+	</item>
+
+	<!-- ========== Keys ========== -->
+	<item id="K001">
+		<type>key</type>
+		<name>a rusted iron key</name>
+		<keywords>key iron rusted</keywords>
+		<description>A heavy iron key, flaked with rust. A tiny skull is engraved on its bow.</description>
+		<value>0</value>
+	</item>
+
+	<!-- ========== Treasure & curiosities ========== -->
+	<item id="M001">
+		<type>misc</type>
+		<name>a tarnished silver ring</name>
+		<keywords>ring silver</keywords>
+		<description>A silver band, black with tarnish. Worth something to the right merchant.</description>
+		<value>25</value>
+	</item>
+	<item id="M002">
+		<type>misc</type>
+		<name>a smooth river stone</name>
+		<keywords>stone rock pebble</keywords>
+		<description>A flat, grey stone worn perfectly smooth. Ideal for skipping.</description>
+		<value>0</value>
+	</item>
+	<item id="M003">
+		<type>misc</type>
+		<name>a pink yo-yo</name>
+		<keywords>yoyo yo-yo toy</keywords>
+		<description>A pink yo-yo. How did this get here? It looks like it has travelled a long way.</description>
+		<value>1</value>
+	</item>
+	<item id="M004">
+		<type>misc</type>
+		<name>a silver amulet</name>
+		<keywords>amulet necklace silver</keywords>
+		<description>An amulet of fine silver set with a moonstone. Cold to the touch.</description>
+		<value>80</value>
+	</item>
+	<item id="M005">
+		<type>misc</type>
+		<name>a goblin ear</name>
+		<keywords>ear goblin</keywords>
+		<description>Pointy, green and frankly disgusting. Captain Hale pays bounties on these. Well, Pell buys them.</description>
+		<value>6</value>
+	</item>
+	<item id="M006">
+		<type>misc</type>
+		<name>a wolf pelt</name>
+		<keywords>pelt fur wolf</keywords>
+		<description>A thick grey pelt. Pell would pay for this.</description>
+		<value>12</value>
+	</item>
+	<item id="M007">
+		<type>misc</type>
+		<name>a holy candle</name>
+		<keywords>candle holy</keywords>
+		<description>A slim beeswax candle stamped with the rising sun of the Temple of Dawn.</description>
+		<value>3</value>
+	</item>
+
+	<!-- ========== Scenery (can't be taken) ========== -->
+	<item id="S001">
+		<type>misc</type>
+		<fixed>true</fixed>
+		<name>a stone fountain</name>
+		<keywords>fountain</keywords>
+		<description>A weathered stone fountain carved with leaping fish. Copper coins glint in the basin. The inscription reads: "Thornwick - founded in the Year of the Long Winter."</description>
+	</item>
+	<item id="S002">
+		<type>misc</type>
+		<fixed>true</fixed>
+		<name>a notice board</name>
+		<keywords>notice board sign poster</keywords>
+		<description>Several notices are pinned here. "WANTED: Gruk, chieftain of the goblins of the Whispering Woods. Reward from the Captain of the Guard." Below it, an older, yellowed sheet: "The OLD WELL south of town is SEALED by order of the Elders. Do NOT go down there." And in childish handwriting: "LOST - pink yo-yo. Please return to the inn loft."</description>
+	</item>
+	<item id="S003">
+		<type>misc</type>
+		<fixed>true</fixed>
+		<name>an iron-banded chest</name>
+		<keywords>chest iron</keywords>
+		<description>A great chest bound with iron. Its lid hangs open; whatever treasure it held was plundered long ago. Scratched inside the lid: "He wakes when the living come."</description>
+	</item>
+	<item id="S004">
+		<type>misc</type>
+		<fixed>true</fixed>
+		<name>an old stone well</name>
+		<keywords>well grate</keywords>
+		<description>An ancient well, choked with ivy. A heavy iron grate covers its mouth, held fast by a rusted lock engraved with a tiny skull. Cold air sighs up from the darkness below.</description>
+	</item>
+
 </items>

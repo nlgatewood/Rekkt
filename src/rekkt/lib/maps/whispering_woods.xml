@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	The Whispering Woods - wolves, rats and a goblin warren.
+
+	[2003 Glade]~~~~~[2006 Ancient Oak]
+	    |                  |
+	[2001 Edge]~~~~~~[2002 Path]~~~~~~[2004 Ruins]~~~~~~[2007 Goblin Camp]
+	    |                  |                                 | down
+	 (East Gate)     [2005 Brook]                       [2008 Tunnels]~~~[2009 Chieftain's Den]
+-->
+<zone>
+	<zoneid>2</zoneid>
+	<zonename>The Whispering Woods</zonename>
+
+	<room id="2001">
+		<xcoord>3</xcoord>
+		<ycoord>0</ycoord>
+		<name>Forest Edge</name>
+		<description>The track from Thornwick ends where the trees begin. Ancient beeches crowd together, their leaves
+			rustling with a sound like whispered voices, though there is no wind. A path leads deeper east, and a
+			gap in the undergrowth opens to the north.</description>
+		<item>W003</item>
+		<exit id="north">2003</exit>
+		<exit id="east">2002</exit>
+		<exit id="west">1008</exit>
+	</room>
+
+	<room id="2002">
+		<xcoord>4</xcoord>
+		<ycoord>0</ycoord>
+		<name>Winding Path</name>
+		<description>A narrow deer path twists between moss-covered trunks. Roots snake across the ground, waiting to
+			trip the unwary. You hear water babbling somewhere to the south, and to the north a single enormous tree
+			towers above the canopy.</description>
+		<npc>N008</npc>
+		<exit id="north">2006</exit>
+		<exit id="east">2004</exit>
+		<exit id="south">2005</exit>
+		<exit id="west">2001</exit>
+	</room>
+
+	<room id="2003">
+		<xcoord>3</xcoord>
+		<ycoord>1</ycoord>
+		<name>Mossy Glade</name>
+		<description>Sunlight pours into a clearing carpeted in soft emerald moss. A ring of pale mushrooms grows in its
+			centre, and silvery-green herbs sprout between the stones. The air hums with tiny lights.</description>
+		<item>F003</item>
+		<item>F003</item>
+		<npc>N010</npc>
+		<exit id="east">2006</exit>
+		<exit id="south">2001</exit>
+	</room>
+
+	<room id="2006">
+		<xcoord>4</xcoord>
+		<ycoord>1</ycoord>
+		<name>The Ancient Oak</name>
+		<description>An oak of impossible size dominates this part of the forest, its trunk wide enough to hide a house.
+			A crude shelter of branches and hide has been built among its roots. Wind chimes made of bones and bottle
+			glass tinkle softly overhead.</description>
+		<npc>N011</npc>
+		<exit id="south">2002</exit>
+		<exit id="west">2003</exit>
+	</room>
+
+	<room id="2005">
+		<xcoord>4</xcoord>
+		<ycoord>-1</ycoord>
+		<name>Babbling Brook</name>
+		<description>A clear, cold stream chatters over a bed of smooth stones. Ferns crowd its banks, and the water is so
+			clear you can see small fish darting in the shallows.</description>
+		<item>M002</item>
+		<npc>N008</npc>
+		<exit id="north">2002</exit>
+	</room>
+
+	<room id="2004">
+		<xcoord>5</xcoord>
+		<ycoord>0</ycoord>
+		<name>Overgrown Ruins</name>
+		<description>Tumbled stone walls rise from the undergrowth, the remains of a watchtower that fell centuries ago.
+			Bones, some of them recent, are scattered among the stones. Gnawed bones. The forest is very quiet
+			here.</description>
+		<item>M001</item>
+		<npc>N009</npc>
+		<exit id="east">2007</exit>
+		<exit id="west">2002</exit>
+	</room>
+
+	<room id="2007">
+		<xcoord>6</xcoord>
+		<ycoord>0</ycoord>
+		<name>Goblin Camp</name>
+		<description>A filthy clearing littered with gnawed bones, broken crates and smouldering cookfires. Crude
+			tents of stitched hides sag around the edges. In the centre, a dark hole has been dug into the earth,
+			with a rickety ladder leading down. It smells unspeakable.</description>
+		<npc>N012</npc>
+		<npc>N012</npc>
+		<exit id="west">2004</exit>
+		<exit id="down">2008</exit>
+	</room>
+
+	<room id="2008">
+		<xcoord>6</xcoord>
+		<ycoord>0</ycoord>
+		<name>Warren Tunnels</name>
+		<description>Cramped earthen tunnels, shored up with stolen fence posts and cart wheels. Torches gutter in
+			niches, and the walls are scratched with crude goblin drawings, mostly of goblins winning fights. A
+			larger chamber opens to the east.</description>
+		<npc>N013</npc>
+		<exit id="up">2007</exit>
+		<exit id="east">2009</exit>
+	</room>
+
+	<room id="2009">
+		<xcoord>7</xcoord>
+		<ycoord>0</ycoord>
+		<name>Chieftain's Den</name>
+		<description>A cavernous chamber piled high with stolen loot: pots, pans, wagon wheels, a single boot. At the far
+			end, a throne made of junk sits atop a mound of dirt. This is clearly the seat of goblin power, such as it
+			is.</description>
+		<item>D002</item>
+		<npc>N014</npc>
+		<exit id="west">2008</exit>
+	</room>
+</zone>

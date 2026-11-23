@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	The Forgotten Crypt - beneath the old well. Requires the rusted iron key (K001)
+	dropped by Gruk the goblin chieftain.
+
+	[1010 Old Well]
+	      | down (locked)
+	[3001 Stairs]-north-[3002 Hall of Bones]-north-[3003 Burial Chamber]-north-[3004 Warlord's Tomb]
+-->
+<zone>
+	<zoneid>3</zoneid>
+	<zonename>The Forgotten Crypt</zonename>
+
+	<room id="3001">
+		<xcoord>0</xcoord>
+		<ycoord>-3</ycoord>
+		<name>Crypt Stairs</name>
+		<description>Slick stone steps spiral down from the well shaft into darkness. The air is still and cold and tastes
+			of dust. Faded carvings of armoured figures march along the walls, all heading north, deeper in.</description>
+		<exit id="up">1010</exit>
+		<exit id="north">3002</exit>
+	</room>
+
+	<room id="3002">
+		<xcoord>0</xcoord>
+		<ycoord>-4</ycoord>
+		<name>Hall of Bones</name>
+		<description>A long, vaulted hall. Every niche in the walls is packed with skulls, thousands of them, staring
+			down at you. Some of the bones on the floor are not lying as still as bones should.</description>
+		<npc>N015</npc>
+		<npc>N015</npc>
+		<exit id="south">3001</exit>
+		<exit id="north">3003</exit>
+	</room>
+
+	<room id="3003">
+		<xcoord>0</xcoord>
+		<ycoord>-5</ycoord>
+		<name>Burial Chamber</name>
+		<description>Stone coffins line the walls of this octagonal chamber, their lids carved with the likenesses of
+			grim-faced knights. Several lids have been pushed aside from within. A soft moaning echoes from
+			everywhere and nowhere.</description>
+		<item>M004</item>
+		<npc>N016</npc>
+		<exit id="south">3002</exit>
+		<exit id="north">3004</exit>
+	</room>
+
+	<room id="3004">
+		<xcoord>0</xcoord>
+		<ycoord>-6</ycoord>
+		<name>The Warlord's Tomb</name>
+		<description>A vast circular tomb beneath a domed ceiling. Pale blue flames burn in iron braziers that have not
+			been lit in a hundred years. On a raised dais stands an enormous black sarcophagus, its lid cast aside.
+			Whatever lay within is no longer lying down.</description>
+		<item>S003</item>
+		<npc>N017</npc>
+		<exit id="south">3003</exit>
+	</room>
+</zone>

@@ -4,18 +4,99 @@
 		<value>go</value>
 	</command>
 	<command id="1002">
-		<value>talk</value>
+		<value>north</value>
 	</command>
 	<command id="1003">
-		<value>inspect</value>
+		<value>south</value>
 	</command>
 	<command id="1004">
-		<value>take</value>
+		<value>east</value>
 	</command>
 	<command id="1005">
-		<value>drop</value>
+		<value>west</value>
 	</command>
 	<command id="1006">
+		<value>up</value>
+	</command>
+	<command id="1007">
+		<value>down</value>
+	</command>
+	<command id="1008">
+		<value>look</value>
+	</command>
+	<command id="1009">
+		<value>inventory</value>
+	</command>
+	<command id="1010">
+		<value>take</value>
+	</command>
+	<command id="1011">
+		<value>drop</value>
+	</command>
+	<command id="1012">
+		<value>give</value>
+	</command>
+	<command id="1013">
+		<value>wield</value>
+	</command>
+	<command id="1014">
+		<value>unwield</value>
+	</command>
+	<command id="1015">
+		<value>use</value>
+	</command>
+	<command id="1016">
+		<value>eat</value>
+	</command>
+	<command id="1017">
+		<value>drink</value>
+	</command>
+	<command id="1018">
+		<value>say</value>
+	</command>
+	<command id="1019">
+		<value>tell</value>
+	</command>
+	<command id="1020">
+		<value>emote</value>
+	</command>
+	<command id="1021">
+		<value>shout</value>
+	</command>
+	<command id="1022">
+		<value>who</value>
+	</command>
+	<command id="1023">
+		<value>score</value>
+	</command>
+	<command id="1024">
+		<value>talk</value>
+	</command>
+	<command id="1025">
+		<value>list</value>
+	</command>
+	<command id="1026">
+		<value>buy</value>
+	</command>
+	<command id="1027">
+		<value>sell</value>
+	</command>
+	<command id="1028">
+		<value>kill</value>
+	</command>
+	<command id="1029">
+		<value>flee</value>
+	</command>
+	<command id="1030">
+		<value>save</value>
+	</command>
+	<command id="1031">
+		<value>color</value>
+	</command>
+	<command id="1032">
+		<value>help</value>
+	</command>
+	<command id="1033">
 		<value>quit</value>
 	</command>
 </validcommands>

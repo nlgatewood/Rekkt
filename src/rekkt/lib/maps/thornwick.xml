@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Thornwick Village - the safe starting town.
+
+	               [1006 Temple]
+	                    |
+	   [1005 Smithy]-[1002 North Rd]-[1007 Store]
+	                    |
+	[1004 Inn]~~~~~~[1001 Square]~~~[1003 East Ln]~~~[1008 Gate]===> Whispering Woods
+	  | up              |
+	[1011 Loft]     [1009 South Rd]
+	                    |
+	                [1010 Old Well] ==down (locked)==> Forgotten Crypt
+-->
+<zone>
+	<zoneid>1</zoneid>
+	<zonename>Thornwick Village</zonename>
+
+	<room id="1001">
+		<xcoord>0</xcoord>
+		<ycoord>0</ycoord>
+		<name>Village Square</name>
+		<description>The cobbled heart of Thornwick. A weathered stone fountain burbles at its centre, and timber-framed
+			houses lean together around the square as if sharing gossip. The smell of fresh bread drifts from somewhere
+			nearby. Roads lead off in every direction: the temple spire rises to the north, the Rusty Tankard inn is
+			to the west, and a lane winds east toward the town gate.</description>
+		<item>S001</item>
+		<npc>N001</npc>
+		<exit id="north">1002</exit>
+		<exit id="south">1009</exit>
+		<exit id="east">1003</exit>
+		<exit id="west">1004</exit>
+	</room>
+
+	<room id="1002">
+		<xcoord>0</xcoord>
+		<ycoord>1</ycoord>
+		<name>North Road</name>
+		<description>A wide dirt road runs north toward the white spire of the Temple of Dawn. The ring of hammer on anvil
+			comes from a smoky workshop to the west, while a brightly painted shopfront to the east promises "GOODS OF
+			EVERY DESCRIPTION".</description>
+		<exit id="north">1006</exit>
+		<exit id="south">1001</exit>
+		<exit id="east">1007</exit>
+		<exit id="west">1005</exit>
+	</room>
+
+	<room id="1006">
+		<xcoord>0</xcoord>
+		<ycoord>2</ycoord>
+		<name>Temple of Dawn</name>
+		<description>Pale morning light fills this domed temple at every hour of the day. Rows of polished oak pews face a
+			simple stone altar draped in cloth of gold. The air is warm and smells faintly of honey and candle wax.
+			You feel safe here.</description>
+		<item>M007</item>
+		<npc>N002</npc>
+		<exit id="south">1002</exit>
+	</room>
+
+	<room id="1005">
+		<xcoord>-1</xcoord>
+		<ycoord>1</ycoord>
+		<name>Borin's Smithy</name>
+		<description>Heat rolls off a roaring forge. The soot-blackened walls are hung with racks of blades, spearheads and
+			axeheads, and a quenching barrel hisses in the corner. Sparks dance in the air like fireflies.</description>
+		<npc>N003</npc>
+		<exit id="east">1002</exit>
+	</room>
+
+	<room id="1007">
+		<xcoord>1</xcoord>
+		<ycoord>1</ycoord>
+		<name>Pell's General Goods</name>
+		<description>Shelves sag under coils of rope, lanterns, jars of pickled things, bundles of herbs and stacks of
+			travel packs. A brass bell above the door announces every customer, and several non-customers.</description>
+		<npc>N004</npc>
+		<exit id="west">1002</exit>
+	</room>
+
+	<room id="1004">
+		<xcoord>-1</xcoord>
+		<ycoord>0</ycoord>
+		<name>The Rusty Tankard Inn</name>
+		<description>A low-beamed common room thick with pipe smoke and laughter. A fire crackles in a stone hearth, and
+			mismatched tables crowd around a long oak bar. A notice board hangs by the door. A creaky staircase
+			leads up to the loft.</description>
+		<item>S002</item>
+		<npc>N005</npc>
+		<exit id="east">1001</exit>
+		<exit id="up">1011</exit>
+	</room>
+
+	<room id="1011">
+		<xcoord>-1</xcoord>
+		<ycoord>0</ycoord>
+		<name>The Inn Loft</name>
+		<description>A cramped attic room with a sagging straw bed and a tiny round window. Whoever stayed here left in a
+			hurry: the blankets are tossed aside and a few belongings lie scattered across the floorboards.</description>
+		<item>C001</item>
+		<item>W001</item>
+		<item>M003</item>
+		<exit id="down">1004</exit>
+	</room>
+
+	<room id="1003">
+		<xcoord>1</xcoord>
+		<ycoord>0</ycoord>
+		<name>East Lane</name>
+		<description>A narrow lane of crooked cottages winds eastward. Washing lines sag between the upper windows, and a
+			cat watches you suspiciously from a windowsill. Ahead, the lane ends at the town's wooden palisade.</description>
+		<npc>N006</npc>
+		<exit id="east">1008</exit>
+		<exit id="west">1001</exit>
+	</room>
+
+	<room id="1008">
+		<xcoord>2</xcoord>
+		<ycoord>0</ycoord>
+		<name>East Gate</name>
+		<description>A sturdy palisade of sharpened logs encircles the village. Here its great gate stands open, and
+			beyond it a dirt track runs toward a dark line of trees: the Whispering Woods. A guard post of rough
+			timber stands beside the gate.</description>
+		<npc>N007</npc>
+		<exit id="east">2001</exit>
+		<exit id="west">1003</exit>
+	</room>
+
+	<room id="1009">
+		<xcoord>0</xcoord>
+		<ycoord>-1</ycoord>
+		<name>South Road</name>
+		<description>The road slopes gently downhill past fields of golden barley. Scarecrows stand guard with the
+			unconvincing menace of their kind. The road peters out to the south near a crumbling stone structure.</description>
+		<exit id="north">1001</exit>
+		<exit id="south">1010</exit>
+	</room>
+
+	<room id="1010">
+		<xcoord>0</xcoord>
+		<ycoord>-2</ycoord>
+		<name>The Old Well</name>
+		<description>At the edge of the fields, ringed by dead grass where nothing will grow, stands an ancient well
+			choked with ivy. The birds have stopped singing. An iron grate seals the well, and a cold draft sighs up
+			from the darkness below.</description>
+		<item>S004</item>
+		<exit id="north">1009</exit>
+		<exit id="down" key="K001">3001</exit>
+	</room>
+</zone>
