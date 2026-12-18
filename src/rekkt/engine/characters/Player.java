@@ -1,7 +1,14 @@
 package rekkt.engine.characters;
 
+import java.util.Collection;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 
+import rekkt.engine.items.ArmorItem;
 import rekkt.engine.items.ContainerItem;
 import rekkt.engine.items.Item;
 import rekkt.engine.items.WeaponItem;
@@ -29,6 +36,23 @@ public class Player extends Character {
 	private int gold;
 	private WeaponItem wielded;
 	private boolean color = true;
+	private final Map<String,ArmorItem> worn = new LinkedHashMap<String,ArmorItem>();	//slot -> item
+	
+	//Quest journal: active quests with kill progress, and finished quest ids
+	private final Map<String,Integer> activeQuests = new LinkedHashMap<String,Integer>();
+	private final Set<String> doneQuests = new LinkedHashSet<String>();
+	
+	//Session-only state (not saved)
+	private Player following;
+	private Group group;
+	private Player pendingInviter;		//who invited us to their group
+	private boolean autoAssist = true;
+	private boolean resting;
+	private long arrivedAt;
+	private String backDirection;		//exit that leads back where you came from
+	private long bashReadyAt;
+	private long bandageReadyAt;
+	private String lastStatus;		//last status sent to a web client
 	
 	private Connection connection;
 	private final StringBuilder pending = new StringBuilder();
@@ -94,7 +118,7 @@ public class Player extends Character {
 	
 	private String prompt() {
 		
-		String p = "{g}[" + getHp() + "/" + getMaxHp() + "hp]{x} ";
+		String p = "{g}[" + getHp() + "/" + getMaxHp() + "hp]{x} " + (resting ? "{c}(resting){x} " : "");
 		Character target = getFighting();
 		
 		if(target != null) {
@@ -117,6 +141,66 @@ public class Player extends Character {
 		
 		int weaponDamage = wielded != null ? wielded.getDamage() : 2;
 		return 1 + rng.nextInt(weaponDamage) + level / 2;
+	}
+	
+	/*---------------------------------------------------------------------
+	 * absorb(rng) - Damage soaked up by worn armor on one hit: 0..armor
+	 *---------------------------------------------------------------------*/
+	public int absorb(Random rng) {
+		
+		int armor = getArmor();
+		return armor <= 0 ? 0 : rng.nextInt(armor + 1);
+	}
+	
+	public int getArmor() {
+		
+		int total = 0;
+		for(ArmorItem a : worn.values()) {
+			total += a.getArmor();
+		}
+		return total;
+	}
+	
+	/*---------------------------------------------------------------------
+	 * wear(item) - Put on armor; returns whatever was in that slot before
+	 *---------------------------------------------------------------------*/
+	public ArmorItem wear(ArmorItem item) {
+		
+		return worn.put(item.getSlot(), item);
+	}
+	
+	public ArmorItem takeOff(String slot) {
+		
+		return worn.remove(slot);
+	}
+	
+	public ArmorItem getWorn(String slot) {
+		
+		return worn.get(slot);
+	}
+	
+	public boolean isWorn(Item item) {
+		
+		return item instanceof ArmorItem && worn.get(((ArmorItem) item).getSlot()) == item;
+	}
+	
+	public Collection<ArmorItem> getWornItems() {
+		
+		return Collections.unmodifiableCollection(worn.values());
+	}
+	
+	/*---------------------------------------------------------------------
+	 * countItemsWithId(id) - How many of an item you carry (quests)
+	 *---------------------------------------------------------------------*/
+	public int countItemsWithId(String id) {
+		
+		int n = 0;
+		for(Item item : inventory) {
+			if(item.getId().equals(id)) {
+				n++;
+			}
+		}
+		return n;
 	}
 	
 	/*---------------------------------------------------------------------
@@ -148,6 +232,9 @@ public class Player extends Character {
 		
 		if(item == wielded) {
 			wielded = null;
+		}
+		if(isWorn(item)) {
+			worn.remove(((ArmorItem) item).getSlot());
 		}
 		return super.removeInventoryItem(item);
 	}
@@ -231,6 +318,29 @@ public class Player extends Character {
 	public void setWielded(WeaponItem w) { this.wielded = w; }
 	public void setMaxHpDirect(int maxHp) { setMaxHp(maxHp); }
 	
+	public Map<String,Integer> getActiveQuests() { return activeQuests; }
+	public Set<String> getDoneQuests() { return doneQuests; }
+	public Player getFollowing() { return following; }
+	public void setFollowing(Player p) { this.following = p; }
+	public Group getGroup() { return group; }
+	public void setGroup(Group g) { this.group = g; }
+	public Player getPendingInviter() { return pendingInviter; }
+	public void setPendingInviter(Player p) { this.pendingInviter = p; }
+	public boolean isAutoAssist() { return autoAssist; }
+	public void setAutoAssist(boolean on) { this.autoAssist = on; }
+	public boolean isResting() { return resting; }
+	public void setResting(boolean resting) { this.resting = resting; }
+	public long getArrivedAt() { return arrivedAt; }
+	public void setArrivedAt(long t) { this.arrivedAt = t; }
+	public String getBackDirection() { return backDirection; }
+	public void setBackDirection(String dir) { this.backDirection = dir; }
+	public long getBashReadyAt() { return bashReadyAt; }
+	public void setBashReadyAt(long t) { this.bashReadyAt = t; }
+	public long getBandageReadyAt() { return bandageReadyAt; }
+	public void setBandageReadyAt(long t) { this.bandageReadyAt = t; }
+	public String getLastStatus() { return lastStatus; }
+	public void setLastStatus(String s) { this.lastStatus = s; }
+	
 	public boolean isColor() {
 		
 		return color;
@@ -252,6 +362,7 @@ public class Player extends Character {
 	public void setConnection(Connection connection) {
 		
 		this.connection = connection;
+		this.lastStatus = null;
 		if(connection != null) {
 			connection.setColor(color);
 			atPrompt = false;

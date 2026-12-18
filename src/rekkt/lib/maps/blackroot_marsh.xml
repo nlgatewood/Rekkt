@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Blackroot Marsh - the mid-level area between the goblins and the crypt (levels 3-5).
+	Reached by going north from the Mossy Glade in the Whispering Woods.
+
+	[4003 Drowned Village]~~[4006 Troll Wallow]~~[4007 Murk's Hut]
+	      |                       |
+	[4002 Sunken Causeway]  [4008 Stagnant Pool]
+	      |                       |
+	[4001 Marsh Edge]~~~~~~~[4005 Reed Maze]
+	      | south
+	(Mossy Glade)
+-->
+<zone>
+	<zoneid>4</zoneid>
+	<zonename>Blackroot Marsh</zonename>
+
+	<room id="4001">
+		<xcoord>3</xcoord>
+		<ycoord>2</ycoord>
+		<name>Marsh Edge</name>
+		<description>The last of the beeches give way to stunted black alders whose roots claw out of the water like
+			fingers. The ground squelches with every step. A rotting boardwalk leads north, and a gap in the reeds
+			opens to the east. The mossy glade is back to the south.</description>
+		<npc>N018</npc>
+		<exit id="north">4002</exit>
+		<exit id="east">4005</exit>
+		<exit id="south">2003</exit>
+	</room>
+
+	<room id="4002">
+		<xcoord>3</xcoord>
+		<ycoord>3</ycoord>
+		<name>Sunken Causeway</name>
+		<description>An old stone causeway, half-swallowed by the marsh, runs north toward a cluster of drowned rooftops.
+			Pale lights drift over the black water on either side, and you could swear they are watching you.</description>
+		<npc>N019</npc>
+		<exit id="north">4003</exit>
+		<exit id="south">4001</exit>
+	</room>
+
+	<room id="4003">
+		<xcoord>3</xcoord>
+		<ycoord>4</ycoord>
+		<name>Drowned Village</name>
+		<description>A village sank here long ago. Thatched roofs poke out of the water like islands, and a chapel bell
+			hangs crooked in a half-submerged tower. Someone has strung a rope bridge between the rooftops. East, the
+			water gives way to churned and stinking mud.</description>
+		<item>F003</item>
+		<npc>N022</npc>
+		<exit id="east">4006</exit>
+		<exit id="south">4002</exit>
+	</room>
+
+	<room id="4005">
+		<xcoord>4</xcoord>
+		<ycoord>2</ycoord>
+		<name>Reed Maze</name>
+		<description>Reeds taller than a man close in on every side, rustling and whispering. Paths through them seem to
+			shift when you aren't looking. You think north is north. Probably.</description>
+		<npc>N019</npc>
+		<exit id="north">4008</exit>
+		<exit id="west">4001</exit>
+	</room>
+
+	<room id="4008">
+		<xcoord>4</xcoord>
+		<ycoord>3</ycoord>
+		<name>Stagnant Pool</name>
+		<description>A wide, still pool covered in a skin of green scum. Bubbles rise from somewhere deep and pop with a
+			smell like rotten eggs. Bones of drowned deer lie along the bank.</description>
+		<npc>N018</npc>
+		<npc>N018</npc>
+		<exit id="north">4006</exit>
+		<exit id="south">4005</exit>
+	</room>
+
+	<room id="4006">
+		<xcoord>4</xcoord>
+		<ycoord>4</ycoord>
+		<name>Troll Wallow</name>
+		<description>A great churned pit of mud, trampled flat by something very heavy. Broken cartwheels, gnawed barrels
+			and a surprising number of left boots lie scattered about. A faint plume of green smoke rises to the
+			east.</description>
+		<npc>N020</npc>
+		<exit id="east">4007</exit>
+		<exit id="south">4008</exit>
+		<exit id="west">4003</exit>
+	</room>
+
+	<room id="4007">
+		<xcoord>5</xcoord>
+		<ycoord>4</ycoord>
+		<name>Murk's Hut</name>
+		<description>A crooked hut on chicken-bone stilts squats over the water. Inside, bundles of drying weeds hang
+			from the rafters, jars of things best left unnamed line the shelves, and a black cauldron bubbles over a
+			fire that burns green.</description>
+		<item>D002</item>
+		<npc>N021</npc>
+		<exit id="west">4006</exit>
+	</room>
+</zone>

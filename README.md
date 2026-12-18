@@ -1,13 +1,14 @@
 # Rekkt
 
 A multi-user dungeon (MUD) written in Java. Players connect with a telnet client, create a character, and explore
-**the Vale of Rekkt**: the village of Thornwick, the goblin-infested Whispering Woods, and the Forgotten Crypt
-beneath the old well.
+**the Vale of Rekkt**: the village of Thornwick, the goblin-infested Whispering Woods, the drowned villages of
+Blackroot Marsh, and the Forgotten Crypt beneath the old well.
 
 ## Playing
 
 **In a browser:** open `http://<server-ip>:4080/` (at home: http://192.168.1.76:4080/). It works on phones too,
-with tap buttons for movement. Use the up/down arrows for command history.
+with tap buttons for movement. Use the up/down arrows for command history. On a wide screen a side panel shows a
+minimap of the rooms around you and your group's health (on phones, tap **Map**).
 
 **With a telnet or MUD client:**
 
@@ -24,17 +25,24 @@ Type `help` in-game for the full command list. The basics:
 | Command | What it does |
 |---|---|
 | `n` `s` `e` `w` `u` `d` | Move (or `go north`) |
+| `map` | ASCII map of the rooms around you |
 | `look`, `look <thing>` | Look around / examine an item, creature or player |
 | `take <item>`, `take all`, `drop <item>` | Pick up / put down |
 | `inventory` (`i`), `score` | Your stuff / your character |
 | `wield <weapon>`, `eat`/`drink`/`use <item>` | Equip and consume |
+| `wear <armor>`, `remove <item>`, `eq` | Helm, body armor and shield slots; armor soaks up damage |
+| `quest`, `quest accept <n>`, `quest complete` | Townsfolk quests (talk to people to find them) |
 | `talk <npc>`, `list`, `buy`, `sell` | Townsfolk and shops |
 | `say`, `tell <name>`, `shout`, `emote`, `give <item> <name>`, `who` | Interact with other players |
-| `kill <creature>`, `flee` | Combat (rounds happen every 2 seconds) |
+| `follow <name>`, `group invite <name>`, `group accept`, `gtell`, `assist` | Play together: groups share XP and gold (with a bonus) and auto-assist each other |
+| `consider <creature>` | How tough is it? |
+| `kill <creature>`, `bash`, `bandage`, `flee` | Combat (rounds every 2 seconds). Flee retreats the way you came if it's safe |
+| `rest` / `stand` | Heal three times faster while sitting |
 | `save`, `color`, `quit` | |
 
-**The adventure:** gear up in Thornwick, hunt in the woods, defeat Gruk the goblin chieftain, take his rusted key,
-and descend beneath the Old Well to face the Skeletal Warlord.
+**The adventure:** gear up in Thornwick and take on its quests, hunt in the woods, defeat Gruk the goblin chieftain,
+brave Blackroot Marsh and Old Mother Murk (levels 3-5), then take Gruk's rusted key and descend beneath the Old Well to
+face the Skeletal Warlord. Aggressive monsters give you a moment's grace when you walk in, so you can back out.
 
 ## Running it
 
@@ -78,8 +86,9 @@ Restarting saves everyone and tells connected players. Players are also autosave
   - At most 3 new characters per IP per hour.
   - At most 2 password hashes are computed at once.
 - **Not encrypted.** Telnet and the web client send passwords in plain text. That's fine at home; add TLS
-  (e.g. nginx with HTTPS in front of port 4080) before exposing the game to the internet. Behind a proxy, every
-  client appears as 127.0.0.1, so raise the per-IP limit at that point.
+  before exposing the game to the internet. `deploy/nginx-rekkt.conf` has a ready-made nginx snippet that serves
+  the web client at `https://<host>/rekkt/`. With it, set `web.bind=127.0.0.1` and `web.trustProxy=true` so login
+  limits use each player's real IP, and raise `server.maxConnectionsPerAddress`. Keep telnet LAN-only.
 
 ### Database
 
@@ -94,7 +103,10 @@ All world content is XML under `src/rekkt/lib/`. Rebuild and restart after editi
 - `maps/<zone>.xml` defines rooms: description, `<exit id="north">1002</exit>` (add `key="K001"` to lock it),
   `<item>ID</item>` for items that start there, and `<npc>ID</npc>` for creatures that live there.
   Room ids must be unique across all zones; exits can cross zones.
-- `items/items.xml` holds item types `misc`, `weapon`, `food`, `drink`, `container`, `key`. `<fixed>true</fixed>` = scenery.
+- `items/items.xml` holds item types `misc`, `weapon`, `armor`, `food`, `drink`, `container`, `key`. `<fixed>true</fixed>` = scenery.
+- `items/items.xml` armor uses `<type>armor</type>` with `<slot>` (head, body, shield) and `<armor>` (damage absorbed).
+- `quests/quests.xml` holds quests: a giver NPC, one `<kill>` or `<collect>` objective, and a reward. Quests can
+  require another quest or a minimum level.
 - `npcs/npcs.xml` holds townsfolk and monsters: hp, damage, xp, gold, `hostile`/`aggressive`/`wanders`, dialogue
   lines, shop stock and loot tables.
 - `command/` holds the valid commands and aliases (`n` -> `north`, `get` -> `take`...).
@@ -109,9 +121,10 @@ src/rekkt/
   Main.java                    entry point (server | local)
   engine/GameEngine.java       world state, game tick (combat, respawns, regen, autosave), login/logout
   engine/command/              Parser, CommandValidator (XML), CommandHandler (all commands)
-  engine/characters/           Character, Player, Npc, NpcCatalog
+  engine/characters/           Character, Player, Npc, NpcCatalog, Group
+  engine/quests/               Quest, QuestCatalog (quests.xml)
   engine/items/                Item + Weapon/Consumable/Container/Key/Misc, ItemCatalog
-  engine/maps/                 WorldMap, Zone, Room, Exit, Spawn
+  engine/maps/                 WorldMap, Zone, Room, Exit, Spawn, MapRenderer (the `map` command and web minimap)
   engine/session/GameSession   per-connection login + command loop
   net/                         GameServer (listeners), TelnetConnection, WebSocketConnection,
                                WebHandler (serves the browser page + WebSocket upgrade), ConsoleConnection

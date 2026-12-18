@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
 	Item definitions.
-	  type:        misc | weapon | food | drink | container | key
+	  type:        misc | weapon | armor | food | drink | container | key
 	  name:        shown in sentences ("You take a rusty dagger.")
 	  keywords:    extra words players can use to refer to it
 	  value:       shop price in gold (shops buy back at half; 0 = unsellable)
 	  damage:      weapons - max damage per hit
+	  slot/armor:  armor - head | body | shield, and how much damage it can absorb per hit
 	  heal:        food/drink - hit points restored
 	  capacity:    containers - extra inventory slots
 	  fixed:       misc - true means it can't be picked up (scenery)
@@ -76,6 +77,89 @@
 		<description>A long ash-wood spear tipped with a leaf-shaped steel head.</description>
 		<damage>8</damage>
 		<value>70</value>
+	</item>
+
+	<!-- ========== Armor ========== -->
+	<item id="A001">
+		<type>armor</type>
+		<slot>head</slot>
+		<armor>1</armor>
+		<name>a leather cap</name>
+		<keywords>cap leather hat helmet</keywords>
+		<description>A snug cap of boiled leather. It won't stop an axe, but it might stop a rat.</description>
+		<value>12</value>
+	</item>
+	<item id="A002">
+		<type>armor</type>
+		<slot>head</slot>
+		<armor>2</armor>
+		<name>an iron helm</name>
+		<keywords>helm helmet iron</keywords>
+		<description>A plain, rounded iron helm with a nose guard. Borin's anvil mark is stamped on the brow.</description>
+		<value>45</value>
+	</item>
+	<item id="A003">
+		<type>armor</type>
+		<slot>body</slot>
+		<armor>1</armor>
+		<name>a padded tunic</name>
+		<keywords>tunic padded gambeson</keywords>
+		<description>A thick, quilted tunic stuffed with wool. Warm, and better than nothing.</description>
+		<value>15</value>
+	</item>
+	<item id="A004">
+		<type>armor</type>
+		<slot>body</slot>
+		<armor>2</armor>
+		<name>a leather jerkin</name>
+		<keywords>jerkin leather armor armour</keywords>
+		<description>A sleeveless jerkin of layered, hardened leather, laced up the side.</description>
+		<value>40</value>
+	</item>
+	<item id="A005">
+		<type>armor</type>
+		<slot>body</slot>
+		<armor>3</armor>
+		<name>a chainmail shirt</name>
+		<keywords>chainmail mail shirt chain armor armour</keywords>
+		<description>Thousands of riveted iron rings, heavy on the shoulders and reassuring everywhere else.</description>
+		<value>100</value>
+	</item>
+	<item id="A006">
+		<type>armor</type>
+		<slot>shield</slot>
+		<armor>1</armor>
+		<name>a wooden buckler</name>
+		<keywords>buckler shield wooden</keywords>
+		<description>A small round shield of banded oak, light enough to swing out of the way of a blow.</description>
+		<value>18</value>
+	</item>
+	<item id="A007">
+		<type>armor</type>
+		<slot>shield</slot>
+		<armor>2</armor>
+		<name>an iron-rimmed shield</name>
+		<keywords>shield iron rimmed kite</keywords>
+		<description>A sturdy kite shield of oak planks with an iron rim and boss. Dented, but proudly so.</description>
+		<value>55</value>
+	</item>
+	<item id="A008">
+		<type>armor</type>
+		<slot>body</slot>
+		<armor>4</armor>
+		<name>Hale's old breastplate</name>
+		<keywords>breastplate plate hale old armor armour</keywords>
+		<description>A polished steel breastplate etched with the sigil of the Thornwick guard. Captain Hale wore it for twenty years. It fits you surprisingly well.</description>
+		<value>150</value>
+	</item>
+	<item id="A009">
+		<type>armor</type>
+		<slot>head</slot>
+		<armor>3</armor>
+		<name>a bog-iron crown</name>
+		<keywords>crown bog iron murk helm</keywords>
+		<description>A lumpy circlet of black bog-iron, still dripping. It hums faintly with the old hag's magic and turns blows aside.</description>
+		<value>90</value>
 	</item>
 
 	<!-- ========== Food & drink ========== -->
@@ -204,6 +288,21 @@
 		<keywords>candle holy</keywords>
 		<description>A slim beeswax candle stamped with the rising sun of the Temple of Dawn.</description>
 		<value>3</value>
+	</item>
+
+	<item id="M008">
+		<type>misc</type>
+		<name>a mire lily</name>
+		<keywords>lily mire flower</keywords>
+		<description>A pale, glowing flower that only blooms in the deepest bog. It smells of rain and old pennies.</description>
+		<value>8</value>
+	</item>
+	<item id="M009">
+		<type>misc</type>
+		<name>a troll tusk</name>
+		<keywords>tusk troll tooth</keywords>
+		<description>A curved yellow tusk as long as your forearm. Carvers in the valley prize them.</description>
+		<value>30</value>
 	</item>
 
 	<!-- ========== Scenery (can't be taken) ========== -->

@@ -2,6 +2,8 @@
 <!--
 	The Whispering Woods - wolves, rats and a goblin warren.
 
+	(Blackroot Marsh)
+	    | north
 	[2003 Glade]~~~~~[2006 Ancient Oak]
 	    |                  |
 	[2001 Edge]~~~~~~[2002 Path]~~~~~~[2004 Ruins]~~~~~~[2007 Goblin Camp]
@@ -44,10 +46,12 @@
 		<ycoord>1</ycoord>
 		<name>Mossy Glade</name>
 		<description>Sunlight pours into a clearing carpeted in soft emerald moss. A ring of pale mushrooms grows in its
-			centre, and silvery-green herbs sprout between the stones. The air hums with tiny lights.</description>
+			centre, and silvery-green herbs sprout between the stones. The air hums with tiny lights. To the north
+			the ground turns soft and the air smells of rot: the edge of Blackroot Marsh.</description>
 		<item>F003</item>
 		<item>F003</item>
 		<npc>N010</npc>
+		<exit id="north">4001</exit>
 		<exit id="east">2006</exit>
 		<exit id="south">2001</exit>
 	</room>

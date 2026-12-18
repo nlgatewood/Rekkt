@@ -24,6 +24,7 @@ public abstract class Character {
 	private int maxHp;
 	private Room room;
 	private Character fighting;
+	private int stunnedRounds;
 
 	/*---------------------------------------------------------------------
 	 * CONSTRUCTOR
@@ -201,6 +202,19 @@ public abstract class Character {
 	public void setFighting(Character fighting) {
 		
 		this.fighting = fighting;
+	}
+	
+	/*---------------------------------------------------------------------
+	 * Stun - a stunned character loses its next attack(s)
+	 *---------------------------------------------------------------------*/
+	public int getStunnedRounds() {
+		
+		return stunnedRounds;
+	}
+	
+	public void setStunnedRounds(int rounds) {
+		
+		this.stunnedRounds = Math.max(0, rounds);
 	}
 	
 	/*---------------------------------------------------------------------

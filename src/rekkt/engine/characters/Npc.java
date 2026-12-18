@@ -112,6 +112,7 @@ public class Npc extends Character {
 	public String getTemplateId() { return templateId; }
 	public String getRoomDescription() { return roomDescription; }
 	public String getDescription() { return description; }
+	public int getMaxDamage() { return damage; }
 	public int getXpValue() { return xpValue; }
 	public int getGoldValue() { return goldValue; }
 	public int getRespawnSeconds() { return respawnSeconds; }

@@ -43,6 +43,9 @@ public class ItemCatalog {
 				case "weapon":
 					item = new WeaponItem(id, name, keywords, description, value, XmlUtil.integer(e, "damage", 2));
 					break;
+				case "armor":
+					item = new ArmorItem(id, name, keywords, description, value, XmlUtil.text(e, "slot", "body"), XmlUtil.integer(e, "armor", 1));
+					break;
 				case "food":
 					item = new ConsumableItem(id, name, keywords, description, value, XmlUtil.integer(e, "heal", 5), "eat");
 					break;

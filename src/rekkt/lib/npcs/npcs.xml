@@ -57,6 +57,10 @@
 			<item>W004</item>
 			<item>W008</item>
 			<item>W005</item>
+			<item>A002</item>
+			<item>A005</item>
+			<item>A006</item>
+			<item>A007</item>
 		</shop>
 	</npc>
 
@@ -78,6 +82,9 @@
 			<item>D003</item>
 			<item>C001</item>
 			<item>C002</item>
+			<item>A001</item>
+			<item>A003</item>
+			<item>A004</item>
 		</shop>
 	</npc>
 
@@ -92,6 +99,7 @@
 			<line>Some kid lost a yo-yo upstairs in the loft. Room's been empty since the last fellow left in a hurry. Help yourself to whatever he left.</line>
 			<line>Old Oswin the hermit lives out by the great oak in the woods. Mad as a hatter, but he knows things about this valley.</line>
 			<line>Captain Hale says the goblins took to living underground, beneath their camp. Nasty business.</line>
+			<line>North of the mossy glade the woods give way to Blackroot Marsh. Fenwick the eel-catcher lives out there, and worse things besides.</line>
 		</dialogue>
 		<shop>
 			<item>D001</item>
@@ -148,7 +156,7 @@
 		<roomdesc>A grey wolf circles here, hackles raised, growling low.</roomdesc>
 		<description>Lean and hungry, with pale yellow eyes. It moves with terrible patience.</description>
 		<hp>26</hp>
-		<damage>5</damage>
+		<damage>4</damage>
 		<xp>35</xp>
 		<gold>0</gold>
 		<hostile>true</hostile>
@@ -238,6 +246,91 @@
 			<item chance="100">K001</item>
 			<item chance="100">W006</item>
 		</loot>
+	</npc>
+
+	<!-- ================= Blackroot Marsh ================= -->
+	<npc id="N018">
+		<name>a bog lurker</name>
+		<keywords>lurker bog</keywords>
+		<roomdesc>Something lumpy and mud-coloured lies half-submerged here. A bog lurker, watching.</roomdesc>
+		<description>A bloated, frog-like thing the size of a pony, with a wide mouth full of needle teeth.</description>
+		<hp>40</hp>
+		<damage>6</damage>
+		<xp>55</xp>
+		<gold>8</gold>
+		<hostile>true</hostile>
+		<aggressive>true</aggressive>
+		<respawn>90</respawn>
+		<loot>
+			<item chance="25">F003</item>
+		</loot>
+	</npc>
+
+	<npc id="N019">
+		<name>a will-o'-the-wisp</name>
+		<keywords>wisp will light</keywords>
+		<roomdesc>A will-o'-the-wisp bobs over the water, a cold blue light that wants to be followed.</roomdesc>
+		<description>A drifting orb of pale fire. Look into it too long and you start to feel you should walk into the bog.</description>
+		<hp>30</hp>
+		<damage>7</damage>
+		<xp>60</xp>
+		<gold>0</gold>
+		<hostile>true</hostile>
+		<wanders>true</wanders>
+		<respawn>75</respawn>
+		<loot>
+			<item chance="60">M008</item>
+		</loot>
+	</npc>
+
+	<npc id="N020">
+		<name>a young marsh troll</name>
+		<keywords>troll young marsh</keywords>
+		<roomdesc>A young marsh troll wallows in the mud, chewing on a cartwheel.</roomdesc>
+		<description>Only half-grown and already twice your height, with moss growing on its warty grey hide.</description>
+		<hp>70</hp>
+		<damage>8</damage>
+		<xp>95</xp>
+		<gold>15</gold>
+		<hostile>true</hostile>
+		<aggressive>true</aggressive>
+		<respawn>150</respawn>
+		<loot>
+			<item chance="80">M009</item>
+			<item chance="20">D002</item>
+		</loot>
+	</npc>
+
+	<npc id="N021">
+		<name>Old Mother Murk</name>
+		<keywords>murk mother old hag witch</keywords>
+		<roomdesc>Old Mother Murk stirs a cauldron of black water, a crown of bog-iron on her matted head.</roomdesc>
+		<description>A bent, ancient hag draped in weeds, with long grey fingers and eyes like two wet stones. Frogs hop away from her.</description>
+		<hp>140</hp>
+		<damage>11</damage>
+		<xp>320</xp>
+		<gold>80</gold>
+		<hostile>true</hostile>
+		<aggressive>true</aggressive>
+		<respawn>400</respawn>
+		<loot>
+			<item chance="100">A009</item>
+			<item chance="40">D003</item>
+		</loot>
+	</npc>
+
+	<npc id="N022">
+		<name>Fenwick the eel-catcher</name>
+		<keywords>fenwick eel catcher fisherman</keywords>
+		<roomdesc>Fenwick the eel-catcher sits on a half-sunken rooftop, dangling a line into the water.</roomdesc>
+		<description>A skinny, sunburnt man in waders patched a dozen times over. He smells strongly of eel, and is proud of it.</description>
+		<hp>50</hp>
+		<dialogue>
+			<line>Mind your step, friend. Half this village is under the water, and the other half is thinking about it.</line>
+			<line>The wisps carry mire lilies, you know. Kill one and the lily falls right out of the light. My old mum swears by 'em.</line>
+			<line>There's a troll in the wallow east of here. Young one, thankfully. Its mother is... somewhere.</line>
+			<line>Old Mother Murk lives past the wallow. She drowned this village, they say, for not leaving her enough eels.</line>
+		</dialogue>
 	</npc>
 
 	<!-- ================= Forgotten Crypt ================= -->

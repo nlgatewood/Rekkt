@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Quests, offered by townsfolk. Players see them with 'quest' near the giver.
+	  giver:      NPC id that offers the quest and takes it back when done
+	  minlevel:   lowest level that can accept it (default 1)
+	  requires:   quest id that must be finished first (optional)
+	  offer:      what the giver says when you accept
+	  done:       what the giver says when you hand it in
+	  kill:       <kill npc="N008" count="4"/>   kill (or help your group kill) these
+	  collect:    <collect item="M006" count="3"/>   bring these; they are taken on hand-in
+	  reward:     xp, gold and an optional item id
+-->
+<quests>
+
+	<quest id="Q001">
+		<name>Rat Trouble</name>
+		<giver>N005</giver>
+		<summary>Kill 4 giant rats in the Whispering Woods for Marla.</summary>
+		<offer>Rats! Big ones, coming up from the woods and into my cellar. Kill four of the brutes out past the east gate and I'll make it worth your while.</offer>
+		<done>Four of them? Ha! That'll keep 'em out of my cellar for a week. Here, have a bowl on the house.</done>
+		<kill npc="N008" count="4"/>
+		<reward xp="60" gold="15" item="F002"/>
+	</quest>
+
+	<quest id="Q002">
+		<name>Lost and Found</name>
+		<giver>N001</giver>
+		<summary>Find the pink yo-yo lost in the inn loft and bring it to Tobias.</summary>
+		<offer>Hear ye! A child of this village has lost a pink yo-yo! Last seen in the loft of the Rusty Tankard! Return it to me and the village will be grateful! Mildly!</offer>
+		<done>The yo-yo! Returned! Hear ye, hear ye, a hero walks among us! A small one, but still!</done>
+		<collect item="M003" count="1"/>
+		<reward xp="30" gold="10"/>
+	</quest>
+
+	<quest id="Q003">
+		<name>Pelts for Pell</name>
+		<giver>N004</giver>
+		<summary>Bring Pell 3 wolf pelts from the grey wolves of the Overgrown Ruins.</summary>
+		<offer>I have a customer who wants a wolf-fur cloak, and I have no wolf fur. Three pelts, friend. I'll pay well, and I'll throw in something warm.</offer>
+		<done>Lovely, lovely! Barely any holes. Here, as promised. A padded tunic, for the discerning adventurer.</done>
+		<collect item="M006" count="3"/>
+		<reward xp="80" gold="30" item="A003"/>
+	</quest>
+
+	<quest id="Q004">
+		<name>Goblin Bounty</name>
+		<giver>N007</giver>
+		<summary>Bring Captain Hale 3 goblin ears as proof of goblins slain.</summary>
+		<offer>The goblins are getting bolder. I'll pay a bounty: bring me three of their ears as proof. Yes, ears. Don't make that face.</offer>
+		<done>Three ears. Disgusting. Well done. Take this buckler; it saved my life more than once.</done>
+		<collect item="M005" count="3"/>
+		<reward xp="120" gold="40" item="A006"/>
+	</quest>
+
+	<quest id="Q005">
+		<name>The Goblin Chieftain</name>
+		<giver>N007</giver>
+		<requires>Q004</requires>
+		<minlevel>3</minlevel>
+		<summary>Slay Gruk the goblin chieftain in his den beneath the goblin camp.</summary>
+		<offer>You've proven yourself. Now finish it: Gruk, their chieftain, lairs in the tunnels under their camp. Kill him and the goblins will scatter. Take friends.</offer>
+		<done>Gruk is dead? Then the woods are safe again, for now. You've earned this. My old breastplate. Wear it well.</done>
+		<kill npc="N014" count="1"/>
+		<reward xp="250" gold="100" item="A008"/>
+	</quest>
+
+	<quest id="Q006">
+		<name>Lilies of the Mire</name>
+		<giver>N022</giver>
+		<summary>Bring Fenwick 3 mire lilies, dropped by the will-o'-the-wisps of Blackroot Marsh.</summary>
+		<offer>My old mum's poorly, and nothing helps her like mire lily tea. The wisps carry them. Bring me three and I'll give you something for your trouble.</offer>
+		<done>Three lilies! Mum'll be dancing by Tuesday. Here, take this. Brewed it myself. Mostly not eel.</done>
+		<collect item="M008" count="3"/>
+		<reward xp="150" gold="40" item="D002"/>
+	</quest>
+
+	<quest id="Q007">
+		<name>Murk Must Go</name>
+		<giver>N011</giver>
+		<minlevel>4</minlevel>
+		<summary>Slay Old Mother Murk in her hut at the far end of Blackroot Marsh.</summary>
+		<offer>The squirrel tells me Old Mother Murk is stirring again. She drowned a village once. She will do it again. End her, and bring an old man some peace and quiet.</offer>
+		<done>Murk is gone? The squirrel is beside itself. Here, I took this shield off a knight who did not listen to the squirrel. You did. Keep it.</done>
+		<kill npc="N021" count="1"/>
+		<reward xp="350" gold="80" item="A007"/>
+	</quest>
+
+	<quest id="Q008">
+		<name>Rest for the Dead</name>
+		<giver>N002</giver>
+		<requires>Q005</requires>
+		<minlevel>5</minlevel>
+		<summary>Destroy the Skeletal Warlord in the Forgotten Crypt beneath the old well.</summary>
+		<offer>The goblins had the key to the old well, and now you do. Beneath it lies the Skeletal Warlord. He wakes when the living come. Put him to rest, child, for all our sakes.</offer>
+		<done>I felt it, the moment he fell. A cold that has lain under Thornwick for a hundred years, lifted. The Dawn thanks you. So do I.</done>
+		<kill npc="N017" count="1"/>
+		<reward xp="600" gold="200" item="D003"/>
+	</quest>
+
+</quests>

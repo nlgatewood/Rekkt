@@ -77,7 +77,7 @@ public class Main {
 				socket -> new GameSession(new TelnetConnection(socket), engine).run());
 
 		if(cfg.webEnabled) {
-			server.listen("Web client", cfg.webBindAddress, cfg.webPort, new WebHandler(engine));
+			server.listen("Web client", cfg.webBindAddress, cfg.webPort, new WebHandler(engine, cfg.webTrustProxy));
 		}
 	}
 	

@@ -26,3 +26,15 @@ CREATE TABLE IF NOT EXISTS player_items (
     item_id   VARCHAR(32) NOT NULL,
     PRIMARY KEY (player_id, slot)
 );
+
+-- Worn armor (comma-separated item ids), added after the first release:
+ALTER TABLE players ADD COLUMN IF NOT EXISTS worn_items TEXT NOT NULL DEFAULT '';
+
+-- Quest journal: one row per quest a player has started or finished
+CREATE TABLE IF NOT EXISTS player_quests (
+    player_id INT NOT NULL REFERENCES players(id) ON DELETE CASCADE,
+    quest_id  VARCHAR(32) NOT NULL,
+    done      BOOLEAN NOT NULL DEFAULT FALSE,
+    progress  INT NOT NULL DEFAULT 0,          -- kills so far (kill quests)
+    PRIMARY KEY (player_id, quest_id)
+);

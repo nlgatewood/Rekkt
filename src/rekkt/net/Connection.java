@@ -52,6 +52,18 @@ public abstract class Connection {
 	public void setEcho(boolean on) {
 	}
 	
+	/*---------------------------------------------------------------------
+	 * wantsStatus() / sendStatus(json) - Side-panel data (HP, group,
+	 * 		minimap) for clients that can show it. Web client only.
+	 *---------------------------------------------------------------------*/
+	public boolean wantsStatus() {
+		
+		return false;
+	}
+	
+	public void sendStatus(String json) {
+	}
+	
 	public void setColor(boolean color) {
 		
 		this.color = color;

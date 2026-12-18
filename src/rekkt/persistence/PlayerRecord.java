@@ -21,10 +21,13 @@ public record PlayerRecord(
 		int gold,
 		String wieldedItemId,
 		List<String> itemIds,
-		boolean color) {
+		boolean color,
+		List<String> wornItemIds,
+		List<QuestState> quests) {
 	
 	public PlayerRecord withId(int newId) {
 		
-		return new PlayerRecord(newId, name, passwordHash, roomId, level, xp, hp, maxHp, gold, wieldedItemId, itemIds, color);
+		return new PlayerRecord(newId, name, passwordHash, roomId, level, xp, hp, maxHp, gold, wieldedItemId, itemIds, color,
+				wornItemIds, quests);
 	}
 }

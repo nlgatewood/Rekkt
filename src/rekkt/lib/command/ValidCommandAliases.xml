@@ -56,8 +56,7 @@
 	</command>
 	<command>
 		<value>unwield</value>
-		<alias>unequip</alias>
-		<alias>remove</alias>
+		<alias>sheathe</alias>
 	</command>
 	<command>
 		<value>tell</value>
@@ -94,5 +93,66 @@
 	<command>
 		<value>say</value>
 		<alias>chat</alias>
+	</command>
+	<command>
+		<value>follow</value>
+		<alias>fol</alias>
+		<alias>unfollow</alias>
+	</command>
+	<command>
+		<value>group</value>
+		<alias>party</alias>
+		<alias>grp</alias>
+	</command>
+	<command>
+		<value>gtell</value>
+		<alias>gt</alias>
+		<alias>gsay</alias>
+		<alias>gs</alias>
+		<alias>partytell</alias>
+	</command>
+	<command>
+		<value>assist</value>
+		<alias>as</alias>
+	</command>
+	<command>
+		<value>consider</value>
+		<alias>con</alias>
+		<alias>cons</alias>
+	</command>
+	<command>
+		<value>wear</value>
+		<alias>don</alias>
+	</command>
+	<command>
+		<value>remove</value>
+		<alias>unequip</alias>
+		<alias>doff</alias>
+		<alias>takeoff</alias>
+	</command>
+	<command>
+		<value>equipment</value>
+		<alias>eq</alias>
+		<alias>gear</alias>
+		<alias>worn</alias>
+	</command>
+	<command>
+		<value>quest</value>
+		<alias>quests</alias>
+		<alias>journal</alias>
+		<alias>q</alias>
+	</command>
+	<command>
+		<value>rest</value>
+		<alias>sleep</alias>
+		<alias>sit</alias>
+	</command>
+	<command>
+		<value>stand</value>
+		<alias>wake</alias>
+	</command>
+	<command>
+		<value>map</value>
+		<alias>m</alias>
 	</command>
 </commandAliases>

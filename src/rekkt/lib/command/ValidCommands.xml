@@ -99,4 +99,46 @@
 	<command id="1033">
 		<value>quit</value>
 	</command>
+	<command id="1034">
+		<value>follow</value>
+	</command>
+	<command id="1035">
+		<value>group</value>
+	</command>
+	<command id="1036">
+		<value>gtell</value>
+	</command>
+	<command id="1037">
+		<value>assist</value>
+	</command>
+	<command id="1038">
+		<value>consider</value>
+	</command>
+	<command id="1039">
+		<value>bash</value>
+	</command>
+	<command id="1040">
+		<value>bandage</value>
+	</command>
+	<command id="1041">
+		<value>wear</value>
+	</command>
+	<command id="1042">
+		<value>remove</value>
+	</command>
+	<command id="1043">
+		<value>equipment</value>
+	</command>
+	<command id="1044">
+		<value>quest</value>
+	</command>
+	<command id="1045">
+		<value>rest</value>
+	</command>
+	<command id="1046">
+		<value>stand</value>
+	</command>
+	<command id="1047">
+		<value>map</value>
+	</command>
 </validcommands>

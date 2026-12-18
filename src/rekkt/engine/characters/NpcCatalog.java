@@ -87,6 +87,11 @@ public class NpcCatalog {
 		return proto == null ? null : proto.copy();
 	}
 	
+	public boolean has(String id) {
+		
+		return prototypes.containsKey(id);
+	}
+	
 	public List<String> getShopItemIds() {
 		
 		List<String> ids = new ArrayList<String>();

@@ -20,6 +20,7 @@ import java.util.Deque;
  * 				Server -> browser: JSON messages
  * 					{"t":"o","d":"<output text with ANSI colors>"}
  * 					{"t":"echo","on":false}     (hide input: password entry)
+ * 					{"t":"status",...}          (side panel: HP, group, minimap)
  *
  */
 
@@ -31,13 +32,27 @@ public class WebSocketConnection extends SocketConnection {
 
 	private final Deque<String> lines = new ArrayDeque<String>();
 	private volatile boolean closeSent;
+	private final String forwardedHost;	//real client IP when behind a trusted proxy, else null
 
 	/*---------------------------------------------------------------------
 	 * CONSTRUCTOR
 	 *---------------------------------------------------------------------*/
-	public WebSocketConnection(Socket socket, InputStream in) throws IOException {
+	public WebSocketConnection(Socket socket, InputStream in, String forwardedHost) throws IOException {
 
 		super(socket, in);
+		this.forwardedHost = forwardedHost;
+	}
+
+	@Override
+	public String getRemoteHost() {
+
+		return forwardedHost != null ? forwardedHost : super.getRemoteHost();
+	}
+
+	@Override
+	public String getRemoteAddress() {
+
+		return forwardedHost != null ? forwardedHost + " (via proxy)" : super.getRemoteAddress();
 	}
 
 	@Override
@@ -50,6 +65,18 @@ public class WebSocketConnection extends SocketConnection {
 	public void setEcho(boolean on) {
 
 		enqueue(frame(OP_TEXT, ("{\"t\":\"echo\",\"on\":" + on + "}").getBytes(StandardCharsets.UTF_8)));
+	}
+
+	@Override
+	public boolean wantsStatus() {
+
+		return true;
+	}
+
+	@Override
+	public void sendStatus(String json) {
+
+		enqueue(frame(OP_TEXT, json.getBytes(StandardCharsets.UTF_8)));
 	}
 
 	/*---------------------------------------------------------------------
@@ -215,7 +242,7 @@ public class WebSocketConnection extends SocketConnection {
 	/*---------------------------------------------------------------------
 	 * jsonQuote(s) - JSON string literal
 	 *---------------------------------------------------------------------*/
-	static String jsonQuote(String s) {
+	public static String jsonQuote(String s) {
 
 		StringBuilder sb = new StringBuilder(s.length() + 16).append('"');
 

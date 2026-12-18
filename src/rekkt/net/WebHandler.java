@@ -13,6 +13,7 @@ import java.util.Base64;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.regex.Pattern;
 
 import rekkt.engine.GameEngine;
 import rekkt.engine.session.GameSession;
@@ -40,11 +41,38 @@ public class WebHandler implements GameServer.Handler {
 		"index.html", new String[] { "/rekkt/lib/web/index.html", "text/html; charset=utf-8" }
 	);
 
-	private final GameEngine engine;
+	private static final Pattern IP_LITERAL = Pattern.compile("[0-9A-Fa-f:.]{2,45}");
 
-	public WebHandler(GameEngine engine) {
+	private final GameEngine engine;
+	private final boolean trustProxy;
+
+	/*---------------------------------------------------------------------
+	 * CONSTRUCTOR - With trustProxy, connections from this machine (a
+	 * 		local nginx doing TLS) are identified by the X-Real-IP /
+	 * 		X-Forwarded-For header instead, so login limits apply per
+	 * 		player rather than to everyone at once.
+	 *---------------------------------------------------------------------*/
+	public WebHandler(GameEngine engine, boolean trustProxy) {
 
 		this.engine = engine;
+		this.trustProxy = trustProxy;
+	}
+
+	/*---------------------------------------------------------------------
+	 * clientIp(socket, req) - The forwarded address, if we trust it
+	 *---------------------------------------------------------------------*/
+	private String clientIp(Socket socket, Request req) {
+
+		if(!trustProxy || !socket.getInetAddress().isLoopbackAddress()) {
+			return null;
+		}
+		String ip = req.headers.get("x-real-ip");
+		if(ip == null) {
+			String fwd = req.headers.get("x-forwarded-for");
+			ip = fwd == null ? null : fwd.split(",")[0];
+		}
+		ip = ip == null ? null : ip.strip();
+		return ip != null && IP_LITERAL.matcher(ip).matches() ? ip : null;
 	}
 
 	/*---------------------------------------------------------------------
@@ -93,9 +121,10 @@ public class WebHandler implements GameServer.Handler {
 						+ "Sec-WebSocket-Accept: " + accept + "\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
 				out.flush();
 
-				Log.info("Web client connected from " + socket.getRemoteSocketAddress());
+				String forwarded = clientIp(socket, req);
+				Log.info("Web client connected from " + socket.getRemoteSocketAddress() + (forwarded != null ? " for " + forwarded : ""));
 				upgraded = true;
-				new GameSession(new WebSocketConnection(socket, in), engine).run();
+				new GameSession(new WebSocketConnection(socket, in, forwarded), engine).run();
 				return;
 			}
 

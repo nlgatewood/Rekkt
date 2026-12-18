@@ -27,6 +27,7 @@ public final class Config {
 	public final boolean webEnabled;
 	public final String webBindAddress;
 	public final int webPort;
+	public final boolean webTrustProxy;
 	
 	private Config(Properties p) {
 		
@@ -37,6 +38,7 @@ public final class Config {
 		webEnabled = Boolean.parseBoolean(p.getProperty("web.enabled", "true"));
 		webBindAddress = p.getProperty("web.bind", bindAddress);
 		webPort = Integer.parseInt(p.getProperty("web.port", "4080"));
+		webTrustProxy = Boolean.parseBoolean(p.getProperty("web.trustProxy", "false"));
 		dbEnabled = Boolean.parseBoolean(p.getProperty("db.enabled", "false"));
 		dbUrl = p.getProperty("db.url", "jdbc:postgresql://127.0.0.1:5432/rekkt");
 		dbUser = p.getProperty("db.user", "rekkt");
