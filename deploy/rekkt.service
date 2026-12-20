@@ -7,14 +7,14 @@ Wants=postgresql.service
 Type=simple
 # Dedicated unprivileged account (no shell, no home, no sudo). Create with:
 #   sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin --user-group rekkt
-#   setfacl -m u:rekkt:r,g::---,m::r /var/www/Rekkt/rekkt.properties
+#   setfacl -m u:rekkt:r,g::---,m::r /opt/Rekkt/rekkt.properties
 User=rekkt
 Group=rekkt
-WorkingDirectory=/var/www/Rekkt
+WorkingDirectory=/opt/Rekkt
 
 # -Djava.net.preferIPv4Stack=true : listen on IPv4 only (the Pi has public IPv6 addresses)
 # -XX:-UsePerfData                : don't write JVM stats files to /tmp
-ExecStart=/usr/bin/java -Xmx256m -Djava.net.preferIPv4Stack=true -XX:-UsePerfData -cp /var/www/Rekkt/build/rekkt.jar:/usr/share/java/postgresql.jar rekkt.Main server --config /var/www/Rekkt/rekkt.properties
+ExecStart=/usr/bin/java -Xmx256m -Djava.net.preferIPv4Stack=true -XX:-UsePerfData -cp /opt/Rekkt/build/rekkt.jar:/usr/share/java/postgresql.jar rekkt.Main server --config /opt/Rekkt/rekkt.properties
 
 Restart=on-failure
 RestartSec=5
